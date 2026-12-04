@@ -25,14 +25,14 @@
       "Bash(gh label list *)",
       "PowerShell(gh label list *)"
     ],
+    "ask": ["Bash(git push *)", "PowerShell(git push *)"],
     "deny": [
       "Read(.env*)",
       "Read(*.pem)",
       "Read(*.key)",
       "Read(secrets/**)",
       "Read(src/environments/environment.local.ts)"
-    ],
-    "ask": ["Bash(git push *)", "PowerShell(git push *)"]
+    ]
   },
   "extraKnownMarketplaces": {
     "primeui": {

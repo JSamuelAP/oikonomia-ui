@@ -16,6 +16,7 @@ Aplicación web para llevar el seguimiento de gastos personales. SPA Construida 
 - [Calidad y CI/CD](#calidad-y-cicd)
 - [Primeros pasos](#primeros-pasos)
 - [Comandos](#comandos)
+- [Skills de agentes](#skills-de-agentes)
 - [API](#api)
 - [Retos técnicos y lecciones aprendidas](#retos-técnicos-y-lecciones-aprendidas)
 - [Contacto](#contacto)
@@ -325,6 +326,25 @@ Eliminar imports no utilizados de Angular:
 ```bash
 npm run cleanup:angular
 ```
+
+## Skills de agentes
+
+La skill oficial [`angular-developer`](https://github.com/angular/skills) está versionada en `.claude/skills/` para
+Claude Code, y `skills-lock.json` registra la versión instalada. Hay que revisarla al subir de versión de Angular.
+
+Ver si hay una versión nueva:
+
+```bash
+npx skills check
+```
+
+Actualizarla:
+
+```bash
+npx skills update angular-developer
+```
+
+`update` también deja una copia en `.agents/`, que Claude Code no lee: bórrala antes de hacer commit.
 
 ## API
 

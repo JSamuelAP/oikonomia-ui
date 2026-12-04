@@ -346,6 +346,23 @@ npx skills update angular-developer
 
 `update` también deja una copia en `.agents/`, que Claude Code no lee: bórrala antes de hacer commit.
 
+### Plugin de PrimeNG
+
+El plugin oficial [`primeng`](https://github.com/primefaces/primeui-plugins) está habilitado en `.claude/settings.json`,
+pero eso no lo descarga: cada clon debe instalarlo una vez.
+
+```bash
+claude plugin install primeng@primeui --scope project
+```
+
+Ya incluye el MCP `@primeng/mcp`, así que no se agrega por separado. Su uso está sujeto a la
+[licencia de PrimeUI](https://primeui.dev/licenses). Para actualizarlo:
+
+```bash
+claude plugin marketplace update primeui
+claude plugin update primeng@primeui --scope project
+```
+
 ## API
 
 ![Captura de pantalla de Swagger UI](docs/images/swagger-ui-overview.png)

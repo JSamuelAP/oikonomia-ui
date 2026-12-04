@@ -33,5 +33,16 @@
       "Read(secrets/**)",
       "Read(src/environments/environment.local.ts)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "primeui": {
+      "source": {
+        "source": "github",
+        "repo": "primefaces/primeui-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "primeng@primeui": true
   }
 }

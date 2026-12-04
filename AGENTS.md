@@ -1,59 +1,65 @@
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
+# AGENTS.md
 
-## TypeScript Best Practices
+Instrucciones únicas para agentes de código (Claude Code incluido) en `oikonomia-ui` (Angular 22 + PrimeNG 22 + Tailwind 4, Vitest).
+Aquí solo va lo propio del proyecto.
 
-- Use strict type checking
-- Prefer type inference when the type is obvious
-- Avoid the `any` type; use `unknown` when type is uncertain
+> No crear `CLAUDE.md` ni `CLAUDE.local.md` en el repo. Este archivo es la única fuente. Si existen, Claude Code deja de leer este archivo.
 
-## Angular Best Practices
+## Comandos
 
-- Always use standalone components over NgModules
-- Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
-- Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
-- Use signals for state management
-- Implement lazy loading for feature routes
-- Do NOT use the `@HostBinding` and `@HostListener` decorators. Put host bindings inside the `host` object of the `@Component` or `@Directive` decorator instead
-- Use `NgOptimizedImage` for all static images.
-  - `NgOptimizedImage` does not work for inline base64 images.
+| Tarea                                                    | Comando                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------ |
+| Servidor de desarrollo (proxy `/api` → `localhost:8081`) | `npm start`                                                        |
+| Build                                                    | `npm run build`                                                    |
+| Tests (una pasada, como CI)                              | `npm run test:ci`                                                  |
+| Un solo archivo de test                                  | `npx ng test --watch=false --include=src/app/ruta/archivo.spec.ts` |
+| Lint / autofix                                           | `npm run lint` / `npm run lint:fix`                                |
+| Formato / verificar                                      | `npm run format` / `npm run format:check`                          |
 
-## Accessibility Requirements
+CI ejecuta `format:check`, `lint`, `test:ci` y `build`; deben pasar antes del PR.
+Pre-commit (husky): lint-staged aplica `eslint --fix` y prettier; commit-msg valida Conventional Commits.
 
-- It MUST pass all AXE checks.
-- It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
+## Alias de rutas
 
-### Components
+Definidos en `tsconfig.json` → `compilerOptions.paths`. Usarlos en lugar de rutas relativas largas:
+`@core/*`, `@shared/*`, `@environments/*`, `@auth/*`, `@budgets/*`, `@categories/*`, `@transactions/*` (→ `src/app/features/<feature>/*`).
+Un feature nuevo agrega su alias ahí.
 
-- Keep components small and focused on a single responsibility
-- Use `input()` and `output()` functions instead of decorators
-- Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
-- Use `computed()` for derived state
-- Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
-- Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
-- When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
-- Do NOT use `ngClass`, use `class` bindings instead
-- Do NOT use `ngStyle`, use `style` bindings instead
-- Do NOT import `CommonModule`, import only the directives and pipes the template uses, such as `AsyncPipe` or `DatePipe`
-- When using external templates/styles, use paths relative to the component TS file.
+## Arquitectura y reglas ya decididas
 
-## State Management
+- Capas por feature: `pages/` (componente de página), `ui/` (presentacionales), `data-access/` (api service + facade), `models/`, `utils/`.
+- Los formularios (`login-form`, `signup-form`, …) son presentacionales: no inyectan servicios HTTP. La página recibe el submit y llama al facade; el facade llama al api service.
+- Las acciones de Signal Forms requieren `Promise`: los facades envuelven los Observables con `firstValueFrom`.
+- `authInterceptor` (`src/app/core/auth/auth.interceptor.ts`) es el único interceptor. No agregar otros; extenderlo.
+- Formas de objeto con `interface`, no `type` (ESLint, `consistent-type-definitions`).
+- Selectores con prefijo `app` (ESLint).
 
-- Use signals for local component state
-- Use `computed()` for derived state
-- Keep state transformations pure and predictable
-- Do NOT use `mutate` on signals, use `update` or `set` instead
+## Contrato con la API
 
-## Templates
+- Compatible con la API desde la v1.0.0. Si un cambio requiere otra versión, indicarlo en el PR.
+- El access token vive solo en memoria (signal en `AuthSessionService`). Nunca en `localStorage` ni `sessionStorage`.
+- Las peticiones de auth usan `withCredentials: true` (refresh token en cookie).
 
-- Keep templates simple and avoid complex logic
-- Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
-- Use the async pipe to handle observables
-- Do not assume globals like (`new Date()`) are available.
+## Flujo de git
 
-## Services
+Todo con la CLI de GitHub (`gh`). Issues y PRs siguen las plantillas de `.github/`.
 
-- Design services around a single responsibility
-- Use the `providedIn: 'root'` option for singleton services
-- Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
-- Use the `inject()` function instead of constructor injection
+1. Todo cambio parte de un issue. Créalo con `gh issue create --project Oikonomia --label <etiqueta>`, con el cuerpo de la plantilla que aplique de `.github/ISSUE_TEMPLATE/`, y verifica que quede en la columna `Backlog`; si no, muévelo.
+2. Rama desde `main` para ese issue, nombrada `<tipo>/<n°issue>-<slug>` con el tipo de Conventional Commits (p. ej. `docs/55-mejorar-agents`, `feat/60-pantalla-presupuesto`).
+3. PR hacia `main` (no admite commits directos) usando la plantilla de `.github/pull_request_template.md` y las etiquetas del issue: `gh pr create --label <etiqueta>`.
+4. Se integra con squash: el título del PR se convierte en el commit de `main`, así que va en Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `ci:`, `chore:`...).
+
+Etiquetas (usa solo las existentes, `gh label list`):
+
+- Una de tipo: `enhancement` (feature), `bug`, `documentation`, `security` o `dependencies`.
+- Extras si aplican: `ui`, `ux`, `accessibility`, `api` (depende de un cambio en la API).
+- Las de triage (`duplicate`, `invalid`, `wontfix`, `question`...) no se ponen al crear.
+
+## Specs
+
+El comportamiento vive en la API (y en sus specs); aquí la spec es la excepción, no la regla.
+
+- **Llevan spec** solo las features grandes de UI con decisiones de diseño que deben conservarse: manejo de sesión, pantallas con varios estados (carga, vacío, error, parcial), flujos de varios pasos.
+- **No llevan spec** pantallas CRUD simples, ajustes visuales, fixes ni cambios que solo consumen un endpoint nuevo.
+- La spec va en `docs/specs/<feature>.md` con la plantilla `docs/specs/_plantilla.md`, se enlaza desde el issue y se escribe antes de implementar.
+- Si el código contradice la spec, se corrige el código o se actualiza la spec en el mismo PR; nunca quedan desalineados.

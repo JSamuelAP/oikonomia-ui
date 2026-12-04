@@ -16,7 +16,7 @@ Aplicación web para llevar el seguimiento de gastos personales. SPA Construida 
 - [Calidad y CI/CD](#calidad-y-cicd)
 - [Primeros pasos](#primeros-pasos)
 - [Comandos](#comandos)
-- [Skills de agentes](#skills-de-agentes)
+- [Desarrollo con agentes](#desarrollo-con-agentes)
 - [API](#api)
 - [Retos técnicos y lecciones aprendidas](#retos-técnicos-y-lecciones-aprendidas)
 - [Contacto](#contacto)
@@ -327,7 +327,45 @@ Eliminar imports no utilizados de Angular:
 npm run cleanup:angular
 ```
 
-## Skills de agentes
+## Desarrollo con agentes
+
+### Fuente de instrucciones
+
+[`AGENTS.md`](AGENTS.md) es la única fuente de instrucciones para agentes de código. Lo específico de Claude Code vive en
+`.claude/`: `settings.json` (permisos y plugins habilitados) y `skills/`. `settings.local.json` no se versiona.
+
+No crees `CLAUDE.md` ni `CLAUDE.local.md`: si existen, Claude Code deja de leer `AGENTS.md`.
+
+### Obligatorio tras clonar
+
+Instalar el plugin de PrimeNG con alcance de proyecto (ver [Plugin de PrimeNG](#plugin-de-primeng)):
+
+```bash
+claude plugin install primeng@primeui --scope project
+```
+
+La skill `angular-developer` ya viene versionada y no requiere instalación.
+
+### Flujo
+
+1. **Spec**: enlazada desde el issue. Solo las features grandes de UI llevan spec en `docs/specs/`; si el cambio toca el
+   contrato, la spec vive en la API (ver [`AGENTS.md`](AGENTS.md#specs)).
+2. **Plan**: antes de tocar código.
+3. **Implementación con verificación**: `format:check`, `lint`, `test:ci` y `build` deben pasar.
+4. **Revisión con contexto fresco**: en una sesión nueva o un subagente, sin el historial de la implementación.
+5. **PR**: con la plantilla, CI en verde e integración con squash a `main`.
+
+### Herramientas opcionales
+
+Son de cada usuario y no se versionan. El repositorio funciona sin ellas.
+
+| Herramienta                                                                                                 | Para qué                                | Instalación                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [ponytail](https://github.com/DietrichGebert/ponytail)                                                      | Cambios mínimos, sin código de sobra    | `claude plugin marketplace add DietrichGebert/ponytail` y `claude plugin install ponytail@ponytail`                     |
+| [Context7](https://context7.com)                                                                            | Documentación actual de librerías       | `claude plugin install context7@claude-plugins-official` (API key opcional en `CONTEXT7_API_KEY`)                       |
+| [LSP de TypeScript](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp) | Navegación de código y errores de tipos | `npm install -g typescript-language-server typescript` y `claude plugin install typescript-lsp@claude-plugins-official` |
+
+### Skill angular-developer
 
 La skill oficial [`angular-developer`](https://github.com/angular/skills) está versionada en `.claude/skills/` para
 Claude Code, y `skills-lock.json` registra la versión instalada. Hay que revisarla al subir de versión de Angular.
@@ -349,12 +387,7 @@ npx skills update angular-developer
 ### Plugin de PrimeNG
 
 El plugin oficial [`primeng`](https://github.com/primefaces/primeui-plugins) está habilitado en `.claude/settings.json`,
-pero eso no lo descarga: cada clon debe instalarlo una vez.
-
-```bash
-claude plugin install primeng@primeui --scope project
-```
-
+pero eso no lo descarga: cada clon debe instalarlo una vez (ver [Obligatorio tras clonar](#obligatorio-tras-clonar)).
 Ya incluye el MCP `@primeng/mcp`, así que no se agrega por separado. Su uso está sujeto a la
 [licencia de PrimeUI](https://primeui.dev/licenses). Para actualizarlo:
 

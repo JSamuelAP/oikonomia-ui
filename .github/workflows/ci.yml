@@ -17,6 +17,7 @@ jobs:
   quality:
     name: Quality checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -43,7 +44,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    environment: production
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -70,7 +71,7 @@ jobs:
     name: Docker image
     needs: [quality, build]
     runs-on: ubuntu-latest
-    environment: production
+    timeout-minutes: 10
 
     steps:
       - name: Checkout code

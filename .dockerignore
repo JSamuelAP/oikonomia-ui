@@ -21,7 +21,7 @@ reports
 **/*.pem
 **/*.key
 **/secrets
-src/environments/environment.local.ts
+# environment.local.ts entra al contexto: la configuración local lo necesita y la licencia acaba en el bundle de todos modos
 
 ### Git and CI ###
 .git

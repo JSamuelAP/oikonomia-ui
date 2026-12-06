@@ -1,35 +1,47 @@
-# Title
+<!--
+El título del PR se convierte en el commit de `main` (squash): usa Conventional Commits (feat:, fix:, refactor:,
+test:, docs:, ci:, chore:...).
+Quita las secciones que no apliquen.
+-->
 
-The PR title becomes the `main` commit (squash), so use Conventional Commits: feat:, fix:, refactor:, test:, docs:, ci:, chore:...
-Remove sections that don't apply.
+## Resumen
 
-## Summary
+<!-- ¿Qué cambia y por qué? Una o dos frases. -->
 
-What changes and why? One or two sentences.
-
-## Related issue(s)
+## Issue relacionado
 
 Closes #
 
-## Changes
+## Spec
 
-- Module/component touched & what it does differently
-- Design decisions & rationale (esp. discarded alternatives)
-- Breaking changes / required actions (env vars, migrations, API versions)
-- What was intentionally left out
-- NOT file names or line numbers
+<!-- Solo si la feature lleva spec. -->
 
-## How to test
+`docs/specs/...`
 
-Steps or commands to verify the change.
+## Cambios
+
+<!--
+- Módulo o componente afectado y qué hace distinto
+- Decisiones de diseño y su porqué (en especial, alternativas descartadas)
+- Cambios incompatibles o acciones requeridas (variables de entorno, versiones de la API)
+- Lo que se dejó fuera a propósito
+- NO nombres de archivo ni números de línea
+-->
+
+## Capturas
+
+<!-- Antes y después. Solo si cambia la UI. -->
+
+## Cómo probar
+
+<!-- Pasos o comandos para verificar el cambio. -->
 
 ## Checklist
 
-- [ ] Title follows Conventional Commits
-- [ ] Reviewed my own diff in _Files changed_
-- [ ] CI is green
-- [ ] Updated README or documentation if applicable
-- [ ] No secrets or credentials included
-- [ ] Lint and tests pass locally
-- [ ] If UI changes, attached screenshots (before/after) in Summary section
-- [ ] If depends on an API change, indicated required version
+- [ ] El título sigue Conventional Commits
+- [ ] Revisé mi propio diff en _Files changed_
+- [ ] Actualicé el README o la documentación, si aplica
+- [ ] No incluyo secretos ni credenciales
+- [ ] Agregué o actualicé tests
+- [ ] `npm run format:check`, `lint`, `test:ci` y `build` pasan en local
+- [ ] Si depende de un cambio en la API, indiqué la versión requerida

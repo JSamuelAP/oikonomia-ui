@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build -- --configuration ${BUILD_CONFIGURATION}
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runner
-ENV API_UPSTREAM=http://api:8081
+ENV API_UPSTREAM=http://api:8080
 
 COPY --chown=nginx:nginx nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --chown=nginx:nginx nginx/default.conf.template /etc/nginx/templates/default.conf.template

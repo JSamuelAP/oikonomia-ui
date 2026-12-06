@@ -234,7 +234,7 @@ Clona el repositorio e instala las dependencias:
 npm ci
 ```
 
-Crea `src/environment/environment.local.ts`:
+Crea `src/environments/environment.local.ts`:
 
 ```ts
 export const environment = {
@@ -263,7 +263,7 @@ docker run --rm -p 8080:8080 -e API_UPSTREAM=http://host.docker.internal:8081 oi
 
 | Variable       | Descripción                                          | Valor por defecto |
 | -------------- | ---------------------------------------------------- | ----------------- |
-| `API_UPSTREAM` | URL interna de la API a la que nginx reenvía `/api/` | `http://api:8081` |
+| `API_UPSTREAM` | URL interna de la API a la que nginx reenvía `/api/` | `http://api:8080` |
 
 ## Comandos
 

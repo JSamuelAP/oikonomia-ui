@@ -48,7 +48,7 @@ Un feature nuevo agrega su alias ahí y en `importOrder` de `.prettierrc`; si no
 
 Todo con la CLI de GitHub (`gh`). Issues y PRs siguen las plantillas de `.github/`.
 
-1. Todo cambio parte de un issue. Créalo con `gh issue create --project Oikonomia --label <etiqueta>`, con el cuerpo de la plantilla que aplique de `.github/ISSUE_TEMPLATE/`, y verifica que quede en la columna `Backlog`; si no, muévelo.
+1. Todo cambio parte de un issue. Créalo con `gh issue create --project Oikonomia --label <etiqueta>`, con un cuerpo que use los campos del formulario que aplique de `.github/ISSUE_TEMPLATE/` como encabezados `### <label>` (igual que un issue creado desde la web), y verifica que quede en la columna `Backlog`; si no, muévelo.
 2. Rama desde `main` para ese issue, nombrada `<tipo>/<n°issue>-<slug>` con el tipo de Conventional Commits (p. ej. `docs/55-mejorar-agents`, `feat/60-pantalla-presupuesto`).
 3. PR hacia `main` (no admite commits directos) usando la plantilla de `.github/pull_request_template.md` y las etiquetas del issue: `gh pr create --label <etiqueta>`.
 4. Se integra con squash: el título del PR se convierte en el commit de `main`, así que va en Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `ci:`, `chore:`...).

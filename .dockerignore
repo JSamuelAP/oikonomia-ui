@@ -1,14 +1,14 @@
-### Dependencies ###
+### Dependencias ###
 **/node_modules
 
-### Build output and caches ###
+### Build y cachés ###
 dist
 out-tsc
 tmp
 .angular
 **/*.tsbuildinfo
 
-### Testing ###
+### Pruebas ###
 coverage
 reports
 **/__screenshots__
@@ -16,21 +16,21 @@ reports
 ### Logs ###
 **/*.log
 
-### Environment and secrets ###
+### Entorno y secretos ###
 **/.env*
 **/*.pem
 **/*.key
 **/secrets
 # environment.local.ts entra al contexto: la configuración local lo necesita y la licencia acaba en el bundle de todos modos
 
-### Git and CI ###
+### Git y CI ###
 .git
 .gitignore
 .gitattributes
 .github
 .husky
 
-### IDEs, editors and agents ###
+### IDEs, editores y agentes ###
 .vscode
 .idea
 .history
@@ -39,7 +39,7 @@ reports
 .agents
 skills-lock.json
 
-### Tooling not used by the build ###
+### Herramientas que no usa el build ###
 .editorconfig
 .lintstagedrc
 .prettierrc
@@ -48,7 +48,7 @@ commitlint.config.js
 eslint.config.js
 proxy.conf.json
 
-### Docs ###
+### Documentación ###
 docs
 **/*.md
 LICENSE
@@ -58,7 +58,7 @@ Dockerfile*
 .dockerignore
 docker-compose*.yml
 
-### OS ###
+### SO ###
 **/.DS_Store
 **/Thumbs.db
 **/*.swp

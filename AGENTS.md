@@ -19,11 +19,15 @@ Aquí solo va lo propio del proyecto.
 CI ejecuta `format:check`, `lint`, `test:ci` y `build`; deben pasar antes del PR.
 Pre-commit (husky): lint-staged aplica `eslint --fix` y prettier; commit-msg valida Conventional Commits.
 
+`npm start` usa la configuración `local` (por defecto de `serve` en `angular.json`), que reemplaza `environment.ts` por `src/environments/environment.local.ts`.
+Ese archivo no está versionado, lleva la licencia de PrimeUI y su lectura está denegada. Si falta, pedírselo al usuario: no crearlo ni inventar la licencia.
+`npm run build` y los tests usan los `environment*.ts` versionados y no lo necesitan.
+
 ## Alias de rutas
 
 Definidos en `tsconfig.json` → `compilerOptions.paths`. Usarlos en lugar de rutas relativas largas:
 `@core/*`, `@shared/*`, `@environments/*`, `@auth/*`, `@budgets/*`, `@categories/*`, `@transactions/*` (→ `src/app/features/<feature>/*`).
-Un feature nuevo agrega su alias ahí.
+Un feature nuevo agrega su alias ahí y en `importOrder` de `.prettierrc`; si no, sus imports se ordenan como de terceros.
 
 ## Arquitectura y reglas ya decididas
 
@@ -54,6 +58,11 @@ Etiquetas (usa solo las existentes, `gh label list`):
 - Una de tipo: `enhancement` (feature), `bug`, `documentation`, `security` o `dependencies`.
 - Extras si aplican: `ui`, `ux`, `accessibility`, `api` (depende de un cambio en la API).
 - Las de triage (`duplicate`, `invalid`, `wontfix`, `question`...) no se ponen al crear.
+
+## Mantenimiento
+
+La skill `angular-developer` está versionada en `.claude/skills/` y `skills-lock.json` registra la versión.
+Revisarla al subir de versión de Angular: `npx skills check` y `npx skills update angular-developer`. La copia que `update` deja en `.agents/` ya se ignora.
 
 ## Specs
 

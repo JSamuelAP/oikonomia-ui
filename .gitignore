@@ -1,14 +1,14 @@
-### Dependencies ###
+### Dependencias ###
 /node_modules
 
-### Build output and caches ###
+### Build y cachés ###
 /dist
 /out-tsc
 /tmp
 /.angular/cache
 *.tsbuildinfo
 
-### Testing ###
+### Pruebas ###
 /coverage
 /reports
 __screenshots__/
@@ -16,14 +16,14 @@ __screenshots__/
 ### Logs ###
 *.log
 
-### Environment and secrets ###
+### Entorno y secretos ###
 .env*
 *.pem
 *.key
 secrets/
 /src/environments/environment.local.ts
 
-### IDEs and editors ###
+### IDEs y editores ###
 .idea/
 .history/
 *.sublime-workspace
@@ -34,11 +34,12 @@ secrets/
 !.vscode/extensions.json
 !.vscode/mcp.json
 
-### Claude Code ###
+### Agentes ###
 .claude/settings.local.json
 .claude/worktrees/
+.agents/
 
-### OS ###
+### SO ###
 .DS_Store
 Thumbs.db
 *.swp

@@ -1,22 +1,28 @@
 # Oikonomía UI
 
-Aplicación web para llevar el seguimiento de gastos personales. SPA Construida con estructura de feature-based.
+[![CI](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/codeql.yml)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+
+Oikonomía es la app con la que llevo el control de mis ingresos, gastos y presupuestos mensuales. Este repositorio es
+su cliente web: una SPA con Angular, PrimeNG y Tailwind, organizada por features. La construí para resolver un problema
+propio y como proyecto de portafolio: si llegaste aquí para conocer mi trabajo, en cada sección explico qué decidí y por
+qué.
 
 ![Captura de pantalla de la página de transacciones](docs/images/frontend-overview.png)
 
 ## Contenido
 
 - [Sobre el proyecto](#sobre-el-proyecto)
-- [Funcionalidades](#funcionalidades)
 - [Stack](#stack)
 - [Arquitectura](#arquitectura)
 - [Estructura del código](#estructura-del-código)
 - [Seguridad](#seguridad)
 - [Pruebas](#pruebas)
 - [Calidad y CI/CD](#calidad-y-cicd)
-- [Primeros pasos](#primeros-pasos)
-- [Comandos](#comandos)
 - [Desarrollo con agentes](#desarrollo-con-agentes)
+- [Primeros pasos](#primeros-pasos)
+- [Roadmap](#roadmap)
 - [API](#api)
 - [Retos técnicos y lecciones aprendidas](#retos-técnicos-y-lecciones-aprendidas)
 - [Contacto](#contacto)
@@ -24,217 +30,289 @@ Aplicación web para llevar el seguimiento de gastos personales. SPA Construida 
 
 ## Sobre el proyecto
 
-Saber cuánto ganas y cuánto gastas es importante. Mi forma de llevar el seguimiento de mis gastos e ingresos consistía
-en un Excel con una tabla y gráficos. En un principio era suficiente, pero comenzaron a surgir detalles que me
-incomodaban su uso:
+Saber cuánto ganas y cuánto gastas es importante. Yo llevaba el seguimiento de mis gastos e ingresos en un Excel con
+una tabla y gráficos. Al principio era suficiente, pero empezaron a surgir detalles que me incomodaban:
 
-- **No era responsivo:** Me resultaba más cómodo utilizarlo en mi computadora.
-- **Bugs:** Agregar nuevas categorías producía el típico error de desbordamiento. Constantemente tenía que hacer ajustes
+- **No era responsivo:** solo me resultaba cómodo usarlo en mi computadora.
+- **Bugs:** agregar categorías nuevas producía el típico error de desbordamiento. Constantemente tenía que hacer ajustes
   para soportar un rango mayor de celdas.
-- **La tabla crecía**: No podía filtrar las transacciones por mes porque rompía las gráficas y los cálculos.
-- **La más importante**: Venció la licencia que me proporcionaba mi universidad. No quería repetir la plantilla en otra
-  alternativa.
+- **La tabla crecía:** no podía filtrar las transacciones por mes porque rompía las gráficas y los cálculos.
+- **La más importante:** venció la licencia que me proporcionaba mi universidad, y no quería rehacer la plantilla en
+  otra alternativa.
 
-La mayoría de problemas sencillos se solucionan con una hoja de cálculo (si se sabe hacerlo bien), pero en esta ocasión,
-me di cuenta de que tenía un problema real. Era propio, pero serviría para tener un proyecto útil en mi portafolio y
+La mayoría de los problemas sencillos se resuelven con una hoja de cálculo (si sabes hacerlo bien), pero esta vez me di
+cuenta de que tenía un problema real. Era mío, pero también me servía para tener un proyecto útil en mi portafolio y
 poner en práctica mis habilidades como ingeniero de software.
 
-Actualmente, me estoy concentrando en tener listo un MVP en lugar de tratar de tener el proyecto perfecto. Mi idea es
-usar sus funcionalidades básicas, darme cuenta de que le falta, qué sería útil y proponer cambios absurdos (ventajas de
-ser mi propio usuario).
+Ahora me concentro en tener listo un MVP en lugar de buscar el proyecto perfecto. Mi idea es usar sus funcionalidades
+básicas, darme cuenta de qué le falta y qué sería útil, y proponer cambios absurdos (ventajas de ser mi propio usuario).
+Lo que tengo pensado está en el [Roadmap](#roadmap).
 
-También pienso agregar mejoras a la aplicación, como testing, gráficas, optimizaciones y mejoras UX. Así que el
-proyecto seguirá recibiendo actualizaciones de todo tipo.
-
-## Funcionalidades
+### Funcionalidades
 
 - Registro de usuarios, inicio y cierre de sesión.
 - Gestión de categorías de ingresos y gastos.
-- Gestión de transacciones por mes.
-- Gestión de presupuestos mensuales por categoría.
-
-Pendientes:
-
-- Actualizar categorías.
-- Gráficas y estadísticas.
+- Gestión de transacciones por mes y balance mensual.
+- Gestión de presupuestos mensuales por categoría y su balance.
 
 ## Stack
 
-### Framework y UI
-
-Angular es mi framework frontend favorito. Es muy completo. Sumado a los componentes de PrimeNG, facilita mucho la
-construcción de interfaces.
-
-![Angular](https://img.shields.io/badge/Angular_22-F637E3?logo=angular&logoColor=white)
-![PrimeNG](https://img.shields.io/badge/PrimeNG-DD0031?logo=primeng&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
-
-### Calidad de Código
-
-Estas herramientas me ayudan a mantener código formateado, a detectar posibles bugs y a escribir buenos commits.
-
-![Prettier](https://img.shields.io/badge/Prettier-F7B93E?logo=prettier&logoColor=gray)
-![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)
-![Commitlint](https://img.shields.io/badge/Commitlint-black?logo=commitlint&logoColor=white)
-![Lint-staged](https://img.shields.io/badge/lint--staged-red)
-![Husky](https://img.shields.io/badge/Husky-gray)
-
-### DevOps
-
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
-![Dependabot](https://img.shields.io/badge/Dependabot-025E8C?logo=dependabot&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+| Capa                    | Tecnología                                        | Por qué la elegí                                                                                              |
+| ----------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Framework y formularios | Angular 22, Signal Forms                          | Angular es mi framework frontend favorito: es muy completo. Con Signal Forms los formularios usan signals.    |
+| UI                      | PrimeNG 22, Tailwind CSS 4, `tailwindcss-primeui` | Los componentes de PrimeNG me facilitan mucho construir interfaces, y Tailwind los ajusta sin pelear con CSS. |
+| Pruebas                 | Vitest, jsdom                                     | Es el runner que trae Angular por defecto y corre sin navegador.                                              |
+| Calidad de código       | ESLint, Prettier, husky, lint-staged, commitlint  | Me ayudan a mantener el código formateado, a detectar posibles bugs y a escribir buenos commits.              |
+| DevOps                  | GitHub Actions, Dependabot, Docker, nginx         | CI en cada PR, dependencias al día y una imagen lista para el día que despliegue.                             |
 
 ## Arquitectura
 
-Con la arquitectura feature-based, las dependencias siguen un solo sentido: Los `features` importan de `shared` y `core`
-. shared importa de `core`. `core` nunca importa de `features`.
+A grandes rasgos, sigo la arquitectura cliente-servidor: esta aplicación web y una [API REST](#api).
 
-Aquí no quise complicármela con arquitectura hexagonal. Dudo mucho que llegue el momento de cambiar de dependencias.
+Organizo el código por features, y las dependencias siguen un solo sentido:
 
-### Capas y responsabilidades
+```mermaid
+flowchart LR
+    features["features/*<br/>páginas, componentes y servicios"]
+    shared["shared<br/>dominio y UI compartidos"]
+    layouts["layouts<br/>auth-layout y main-layout"]
+    core["core<br/>auth, sesión, guards y tema"]
 
-- `core`: infraestructura transversal que la aplicación necesita antes de cargar cualquier feature. Maneja autenticación
-  , sesión de usuario, guards y tema.
-- `shared`: dominio y UI compartido entre features, como pipes y componentes genéricos.
-- `layouts`: contenedores de página (`auth-layout` y `main-layout`).
-- `features/*`: contiene páginas, componentes y servicios.
+    features --> shared --> core
+    features --> core
+    layouts --> core
+```
+
+`core` nunca importa de `features`. Hoy hay una excepción que tengo pendiente de corregir: `BudgetBalanceSummary`, en
+`shared`, usa un modelo y un componente de `budgets`.
+
+Aquí no quise complicármela con arquitectura hexagonal, como en la API. Dudo mucho que llegue el momento de cambiar de
+dependencias, y Angular ya me da inyección de dependencias para aislar lo que haga falta.
+
+Dentro de cada feature separo las responsabilidades en capas. Los componentes de `ui/` son presentacionales: reciben
+datos y emiten eventos, sin inyectar servicios HTTP. La página recibe el submit y llama al facade:
+
+```mermaid
+flowchart LR
+    pages["pages/<br/>componente de página"]
+    ui["ui/<br/>presentacionales"]
+    facade["data-access/<br/>facade"]
+    api["data-access/<br/>api service"]
+    http[HttpClient]
+    interceptor[authInterceptor]
+
+    pages --> ui
+    pages --> facade --> api --> http --> interceptor
+```
+
+### Despliegue
+
+El navegador solo habla con un origen: nginx sirve la SPA y reenvía `/api/` a la API. Con el mismo origen no hace falta
+CORS y la cookie `SameSite=Strict` del refresh token funciona. En desarrollo, `ng serve` hace lo mismo con
+`proxy.conf.json`.
+
+```mermaid
+flowchart LR
+    browser[Navegador]
+    nginx["nginx<br/>sirve la SPA y reenvía /api/"]
+    api[API REST]
+    db[(PostgreSQL)]
+
+    browser --> nginx --> api --> db
+```
+
+### Sesión y refresh del token
+
+El access token solo vive en memoria, así que se pierde al recargar la página. Por eso, al iniciar la app refresco el
+token antes de que el router evalúe los guards. Y como la API rota el refresh token en cada uso y revoca todas las
+sesiones si detecta que alguien reutiliza uno, nunca hago dos renovaciones a la vez:
+
+```mermaid
+sequenceDiagram
+    participant App as App (inicializador)
+    participant R as Router y guards
+    participant I as authInterceptor
+    participant T as TokenRefreshService
+    participant A as API
+
+    App->>T: refreshAccessToken()
+    T->>A: POST /auth/refresh (cookie)
+    A-->>T: Access token nuevo
+    T-->>App: Sesión restaurada
+    App->>R: Evalúa los guards
+    Note over I,A: Más tarde, el access token expira
+    I->>A: GET /transactions (petición 1)
+    I->>A: GET /monthly-budgets/balance (petición 2)
+    A-->>I: 401 (petición 1)
+    I->>T: refreshAccessToken()
+    T->>A: POST /auth/refresh (única petición en vuelo)
+    A-->>I: 401 (petición 2)
+    I->>T: refreshAccessToken()
+    T-->>I: Comparte la renovación en curso
+    A-->>T: Access token nuevo
+    T-->>I: Mismo token para ambas
+    I->>A: Reintenta la petición 1 (una sola vez)
+    I->>A: Reintenta la petición 2 (una sola vez)
+```
 
 ## Estructura del código
 
 ```text
 .
 ├── .github/
-│   ├── actions/configure-environment/   # Genera environment.ts en CI
+│   ├── actions/configure-environment/        Genera environment.ts en CI
+│   ├── ISSUE_TEMPLATE/                       Formularios de issues
 │   ├── workflows/
-│   │   ├── ci.yml                       # Pipeline de CI
-│   │   └── codeql.yml                   # Análisis de seguridad (CodeQL)
-│   └── dependabot.yml                   # Actualizaciones de dependencias
+│   │   ├── ci.yml                            Pipeline de CI
+│   │   └── codeql.yml                        Análisis de seguridad
+│   ├── dependabot.yml                        Actualizaciones de dependencias
+│   └── pull_request_template.md              Plantilla de PR
+├── .claude/                                  Configuración de Claude Code (permisos, plugins y skills)
+├── .husky/                                   Hooks pre-commit y commit-msg
+├── docs/
+│   ├── images/                               Capturas
+│   └── specs/                                Specs de features y plantilla
 ├── nginx/
-│   ├── default.conf.template            # SPA, proxy a /api y caché
-│   └── security-headers.conf
-├── public/                              # Favicons y assets sin hash
+│   ├── default.conf.template                 SPA, proxy a /api/, healthcheck y caché
+│   └── security-headers.conf                 Cabeceras de seguridad
+├── public/                                   Favicons y assets sin hash
 ├── src/
 │   ├── app/
 │   │   ├── core/
-│   │   │   ├── auth/
-│   │   │   ├── http/
-│   │   │   ├── user/                    # Perfil del usuario actual
-│   │   │   └── theme/                   # Preset de PrimeNG
+│   │   │   ├── auth/                         Sesión, refresh, interceptor y guards
+│   │   │   ├── http/                         Manejo de errores HTTP
+│   │   │   ├── theme/                        Preset de PrimeNG
+│   │   │   └── user/                         Perfil del usuario actual
 │   │   ├── shared/
-│   │   │   ├── balance/                 # Modelos y componentes de balance mensual
-│   │   │   ├── category/                # Modelos, API y CategoryStore (lectura)
+│   │   │   ├── balance/                      Modelos y componentes de balance mensual
+│   │   │   ├── category/                     Modelos, API y CategoryStore (lectura)
 │   │   │   ├── directives/
-│   │   │   ├── models/                  # FlowType y su presentación
+│   │   │   ├── models/                       FlowType y su presentación
 │   │   │   ├── pipes/
-│   │   │   ├── ui/
-│   │   │   └── util/
+│   │   │   ├── ui/                           Componentes genéricos
+│   │   │   └── util/                         Fechas y validadores
 │   │   ├── layouts/
-│   │   │   ├── auth-layout/             # Para las páginas de login y signup
-│   │   │   └── main-layout/             # Sidebar y header
+│   │   │   ├── auth-layout/                  Para las páginas de login y signup
+│   │   │   └── main-layout/                  Sidebar y header
 │   │   └── features/
 │   │       ├── auth/
 │   │       ├── budgets/
 │   │       ├── categories/
 │   │       └── transactions/
 │   └── environments/
+├── AGENTS.md                                 Instrucciones para agentes de código
+├── SECURITY.md                               Política de seguridad
 ├── Dockerfile
-└── proxy.conf.json                      # Proxy de ng serve hacia la API
-
+└── proxy.conf.json                           Proxy de ng serve hacia la API
 ```
 
 ## Seguridad
 
-### Sesión y autenticación
+| Amenaza                  | Mitigación                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Robo de tokens por XSS   | Guardo el access token solo en memoria (un signal), nunca en `localStorage` ni `sessionStorage`. El refresh token viaja en una cookie `HttpOnly` que gestiona el navegador: no la leo ni la guardo, solo envío las peticiones de auth con `withCredentials`.                                                                                         |
+| Renovaciones simultáneas | `TokenRefreshService` comparte una única petición a `/auth/refresh` en vuelo y el interceptor reintenta cada petición una sola vez. Sin esto, dos renovaciones a la vez harían que la API detectara reutilización y cerrara todas las sesiones.                                                                                                      |
+| Enumeración de usuarios  | El login muestra un mensaje genérico, sin distinguir entre usuario inexistente y contraseña incorrecta. El registro sí avisa si el correo ya tiene cuenta, porque la API responde `409`.                                                                                                                                                             |
+| Sesión que queda abierta | El logout limpia el token y los datos del usuario en memoria aunque la petición al servidor falle. Los guards protegen los layouts según el estado de la sesión.                                                                                                                                                                                     |
+| Clickjacking y cabeceras | nginx envía `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`, y oculta su versión (`server_tokens off`). La CSP está en modo `Report-Only` mientras valido que no rompe PrimeNG ni la carga de estilos de Angular.                                                                                        |
+| Contenedor comprometido  | La imagen se construye en dos etapas: la final solo contiene nginx y los estáticos, sin Node ni `node_modules`, y nginx corre con un usuario sin privilegios en el puerto 8080.                                                                                                                                                                      |
+| Cadena de suministro     | Fijo por commit SHA las acciones de terceros (hoy las de `docker/*`), porque un tag puede moverse o comprometerse; las de GitHub (`actions/*`, `github/*`) van por tag mayor. La imagen instala con `npm ci --ignore-scripts` para no ejecutar scripts de dependencias. Dependabot y CodeQL completan el resto ([Calidad y CI/CD](#calidad-y-cicd)). |
+| Licencia de PrimeUI      | No la versiono. En local vive en `environment.local.ts` y en CI genero `environment.ts` desde una variable de GitHub. Como PrimeNG la valida en el cliente, la clave termina en el bundle publicado: solo evito que quede en el código fuente.                                                                                                       |
 
-- El access token vive solo en memoria. Nunca se escribe en `localStorage` ni `sessionStorage`.
-- El refresh token viaja en una cookie `httpOnly; Secure; SameSite=Strict` que gestiona el navegador. El frontend no la
-  lee ni la guarda.
-- La renovación del token es de una sola petición en vuelo (por si dos peticiones al mismo tiempo fallan, solo una llama
-  a refresh). El backend rota el refresh token en cada uso y revoca todas las sesiones si detecta reutilización, así que
-  dos renovaciones simultáneas habrían cerrado la sesión del usuario.
-- Los guards protegen los layouts según el estado de autenticación.
-- El logout limpia la sesión y los datos del usuario en memoria aunque la petición al servidor falle.
-- El login muestra un mensaje genérico, sin distinguir entre usuario inexistente y contraseña incorrecta.
-
-### Contenedor y despliegue
-
-- El navegador solo habla con un origen: nginx sirve la SPA y reenvía `/api/` a la API. Con el mismo origen no hace
-  falta CORS y la cookie `SameSite=Strict` funciona.
-- Imagen se construye en dos etapas. La imagen final contiene únicamente nginx y los estáticos, sin Node ni
-  `node_modules`.
-- nginx corre como usuario sin privilegios (puerto 8080) y con `server_tokens off`.
-- Cabeceras de seguridad: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`. La CSP
-  está en modo `Report-Only` mientras se valida que no rompe PrimeNG ni la carga de estilos de Angular.
-- Caché: `index.html` nunca se cachea; los bundles con hash y `media/` son inmutables. Un chunk inexistente devuelve 404
-  y no `index.html`.
-- `npm ci --ignore-scripts` en el build para no ejecutar scripts de dependencias, y `.dockerignore` excluye `.env*`.
-- La licencia de PrimeUI no se versiona. En local vive en `environment.local.ts` y en CI se genera `environment.ts`
-  desde una variable de entorno de GitHub. Como la licencia se valida en el cliente, la clave forma parte del bundle
-  publicado.
-- Las acciones de Docker del pipeline de CI están fijadas a un commit SHA inmutable en lugar de a una etiqueta
-  mutable, para evitar que una etiqueta comprometida ejecute código no revisado.
-
-### Actualización de dependencias
-
-Dependabot revisa semanalmente las dependencias de npm, GitHub Actions y la imagen de Docker. Las actualizaciones mayores de Angular y TypeScript se ignoran porque requieren una migración coordinada con `ng update`.
-
-### Análisis de seguridad
-
-El código se analiza automáticamente con CodeQL en busca de vulnerabilidades. Los detalles están en
-[Calidad y CI/CD](#calidad-y-cicd).
-
-### Reporte de vulnerabilidades
+Además, `index.html` nunca se cachea, los bundles con hash y `media/` son inmutables, y un chunk inexistente devuelve
+404 en lugar de `index.html`.
 
 Para reportar una vulnerabilidad, consulta la [política de seguridad](SECURITY.md). El repositorio acepta reportes
 privados de vulnerabilidades.
 
 ## Pruebas
 
-Con cada componente u artefacto que genero, no elimino su archivo de pruebas spec. Actualmente no hay pruebas reales,
-pero los mantengo por si en un futuro las incluyo.
+Hoy hay 52 pruebas, y siendo honesto, todas son de humo: comprueban que cada componente, servicio, guard, pipe e
+interceptor se crea.
 
-Para que las pruebas pasen en CI, tuve que ajustar algunas, como enviar datos obligatorios que esperan con `input` y
-simular las peticiones HTTP para que no salgan a una API real. Al final, solo son ajustes que no otorgan valor real en
-las pruebas.
+| Tipo              | Herramientas             | Qué valida                                                                                                                                  |
+| ----------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Humo              | Vitest, jsdom, `TestBed` | Que cada artefacto se crea con sus dependencias e `input` obligatorios.                                                                     |
+| Páginas con HTTP  | `HttpTestingController`  | Que las páginas de transacciones, presupuestos y categorías se crean. Respondo las peticiones pendientes para que no salgan a una API real. |
+| Componentes       | —                        | Pendiente: comportamiento de formularios, diálogos y estados de carga, vacío y error.                                                       |
+| Extremo a extremo | —                        | Pendiente.                                                                                                                                  |
+
+Con cada componente o artefacto que genero conservo su archivo de pruebas, para tener la base cuando escriba pruebas
+reales. Están en el [Roadmap](#roadmap), empezando por la lógica de sesión.
 
 ## Calidad y CI/CD
 
-El hook `pre-commit` aplica formato con Prettier y ajustes con ESLint. `commit-msg` asegura que el mensaje del commit
-siga conventional commits.
+Me gusta que las decisiones de formato y estilo las tomen las herramientas. Así las integré en mi flujo:
 
-Uso un workflow de GitHub Actions en push y pull request a la rama `main`. Un push nuevo cancela la ejecución en curso
-de un PR.
+- **Hooks locales:** `pre-commit` aplica ESLint y Prettier a los archivos en stage con lint-staged, y `commit-msg`
+  valida con commitlint que el mensaje siga Conventional Commits.
+- **CI:** en cada PR a `main` y en cada push a `main`, GitHub Actions ejecuta tres jobs. `Quality checks` valida
+  formato, lint y pruebas; `Build` compila en producción con la licencia de PrimeUI; y `Docker image`, cuando los dos
+  anteriores pasan, construye la imagen sin publicarla y le hace un smoke test: espera a `/healthz`, pide `/` y `/login`,
+  revisa una cabecera de seguridad y comprueba que el `HEALTHCHECK` del contenedor quede en `healthy`. Un push nuevo
+  cancela la ejecución en curso de un PR.
+- **CodeQL:** analiza el código JavaScript/TypeScript y los workflows en cada push y PR a `main`, cada semana y bajo
+  demanda.
+- **Dependabot:** cada semana abre PRs para actualizar las dependencias de npm, las acciones de GitHub Actions y la
+  imagen de Docker. Ignoro las versiones mayores de Angular y TypeScript, porque requieren una migración coordinada con
+  `ng update`.
+- **Docker:** imagen multietapa que corre nginx con un usuario sin privilegios y declara su `HEALTHCHECK`.
+- **Rama `main` protegida:** solo recibe cambios por PR, con los checks `Quality checks`, `Build` y `Docker image` en
+  verde, integración con squash e historial lineal.
+- **Plantillas:** formularios para abrir issues y una plantilla para los PR.
 
-- `quality`: valida formato, lint y pruebas.
-- `build`: compila en producción. Genera `environment.ts` con la licencia de PrimeUI.
-- `docker`: construye la imagen sin publicarla. Comprueba que NGINX inicie correctamente.
+## Desarrollo con agentes
 
-Además, el análisis de seguridad de GitHub (CodeQL) revisa el código JavaScript/TypeScript y los workflows en busca de
-vulnerabilidades. Se ejecuta en push y pull request a `main`, semanalmente y bajo demanda.
+Desarrollo con ayuda de agentes de código, principalmente Claude Code. Me ahorran trabajo mecánico y me dan una segunda
+opinión, pero quiero que trabajen con las mismas reglas que yo, así que las instrucciones viven versionadas en el
+repositorio: [`AGENTS.md`](AGENTS.md) para cualquier agente y `.claude/` para lo propio de Claude Code.
 
-La rama `main` no puede recibir commits directamente; deben integrarse mediante pull requests. Incluyo plantillas para
-abrir issues y pull requests.
+```mermaid
+flowchart LR
+    issue[Issue] --> spec["Spec<br/>(solo features grandes de UI)"] --> plan[Plan] --> impl["Implementación<br/>+ format:check, lint,<br/>test:ci y build"] --> review["Revisión con<br/>contexto fresco"] --> pr[PR]
+```
+
+Todo cambio parte de un issue. Aquí la spec es la excepción: el comportamiento vive en la API, así que solo escribo una
+en `docs/specs/` para las features grandes de UI. Luego el agente propone un plan antes de escribir código. La
+implementación no está lista hasta que `format:check`, `lint`, `test:ci` y `build` pasan, y una sesión nueva, que no
+escribió el cambio, lo revisa antes del PR. Los detalles (comandos, alias, flujo de git y reglas ya decididas) están en
+[`AGENTS.md`](AGENTS.md).
+
+Tras clonar, hay que instalar una vez el plugin oficial de PrimeNG, que ya incluye su MCP. Su uso está sujeto a la
+[licencia de PrimeUI](https://primeui.dev/licenses):
+
+```bash
+claude plugin install primeng@primeui --scope project
+```
+
+En mi configuración de usuario también uso [ponytail](https://github.com/DietrichGebert/ponytail), un plugin que empuja
+al agente a hacer el cambio más pequeño que resuelve el problema; [Context7](https://context7.com), para que consulte
+documentación actualizada de las librerías; y el plugin LSP de TypeScript. El repositorio no depende de ellos.
 
 ## Primeros pasos
 
-### Requisitos
+Necesitas:
 
-- Node.js 26 y npm
-- API de Oikonomia en ejecución (compatible desde la versión [1.0.0](https://github.com/JSamuelAP/oikonomia-api/releases/tag/v1.0.0))
-- Docker (opcional)
-- Licencia de PrimeUI (para que no muestre un mensaje de error en la interfaz). Se puede conseguir gratis en
-  [primestore](https://primeui.store/primeui)
-
-### Arranque
-
-Clona el repositorio e instala las dependencias:
+- Node.js 26 y npm.
+- La [API de Oikonomía](https://github.com/JSamuelAP/oikonomia-api) en ejecución, a partir de la
+  [v1.0.0](https://github.com/JSamuelAP/oikonomia-api/tree/v1.0.0). Para levantarla, sigue sus
+  [Primeros pasos](https://github.com/JSamuelAP/oikonomia-api#primeros-pasos).
+- Una licencia de PrimeUI, para que la interfaz no muestre un mensaje de error. Puedes conseguirla gratis en
+  [primestore](https://primeui.store/primeui).
+- Docker (opcional).
 
 ```bash
+# 1. Instala las dependencias
 npm ci
+
+# 2. Crea src/environments/environment.local.ts (ver abajo)
+
+# 3. Levanta el servidor de desarrollo (queda en http://localhost:4200)
+npm start
 ```
 
-Crea `src/environments/environment.local.ts`:
+`npm start` usa la configuración `local`, que reemplaza `environment.ts` por `src/environments/environment.local.ts`.
+Ese archivo no se versiona porque lleva la licencia de PrimeUI:
 
 ```ts
 export const environment = {
@@ -244,20 +322,30 @@ export const environment = {
 };
 ```
 
-Iniciar servidor de desarrollo:
+### Comandos
 
-```bash
-npm start
-```
+| Comando                                                                                      | Para qué                                                             |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `npm start`                                                                                  | Servidor de desarrollo con la configuración `local` y proxy a la API |
+| `npm run build`                                                                              | Compilar producción en `dist/`                                       |
+| `npm run watch`                                                                              | Compilar en modo desarrollo y recompilar al cambiar archivos         |
+| `npm test`                                                                                   | Ejecutar las pruebas en modo watch                                   |
+| `npm run test:ci`                                                                            | Ejecutar las pruebas una sola vez (igual que CI)                     |
+| `npm run lint`                                                                               | Análisis estático con ESLint                                         |
+| `npm run lint:fix`                                                                           | Corregir los errores de lint automáticamente                         |
+| `npm run format`                                                                             | Formatear con Prettier                                               |
+| `npm run format:check`                                                                       | Verificar el formato (igual que CI)                                  |
+| `npm run cleanup:angular`                                                                    | Eliminar imports de Angular sin usar                                 |
+| `docker build --build-arg BUILD_CONFIGURATION=local -t oikonomia-ui .`                       | Construir la imagen con la configuración `local`                     |
+| `docker run --rm -p 8080:8080 -e API_UPSTREAM=http://host.docker.internal:8081 oikonomia-ui` | Levantar la imagen contra la API de tu máquina                       |
 
-La aplicación queda disponible en [http://localhost:4200](http://localhost:4200).
+### Puertos
 
-Iniciar con Docker:
-
-```bash
-docker build --build-arg BUILD_CONFIGURATION=local -t oikonomia-ui .
-docker run --rm -p 8080:8080 -e API_UPSTREAM=http://host.docker.internal:8081 oikonomia-ui
-```
+| Puerto | Servicio                                        |
+| ------ | ----------------------------------------------- |
+| 4200   | `ng serve` (`npm start`)                        |
+| 8080   | La imagen de Docker (nginx)                     |
+| 8081   | La API, levantada en local o con Docker Compose |
 
 ### Variables de entorno
 
@@ -265,142 +353,19 @@ docker run --rm -p 8080:8080 -e API_UPSTREAM=http://host.docker.internal:8081 oi
 | -------------- | ---------------------------------------------------- | ----------------- |
 | `API_UPSTREAM` | URL interna de la API a la que nginx reenvía `/api/` | `http://api:8080` |
 
-## Comandos
+## Roadmap
 
-Iniciar servidor de desarrollo con configuración `local` y proxy a la API:
-
-```bash
-npm start
-```
-
-Compilar producción en `dist/`:
-
-```bash
-npm run build
-```
-
-Compilar en modo watch (recompila al cambiar archivos):
-
-```bash
-npm run watch
-```
-
-Ejecutar pruebas en watch mode:
-
-```bash
-npm test
-```
-
-Ejecutar las pruebas solo una vez. Usado en CI:
-
-```bash
-npm run test:ci
-```
-
-Análisis estático con ESLint:
-
-```bash
-npm run lint
-```
-
-Corregir errores de lint automáticamente:
-
-```bash
-npm run lint:fix
-```
-
-Formatear código con Prettier:
-
-```bash
-npm run format
-```
-
-Verificar formato con Prettier
-
-```bash
-npm run format:check
-```
-
-Eliminar imports no utilizados de Angular:
-
-```bash
-npm run cleanup:angular
-```
-
-## Desarrollo con agentes
-
-### Fuente de instrucciones
-
-[`AGENTS.md`](AGENTS.md) es la única fuente de instrucciones para agentes de código. Lo específico de Claude Code vive en
-`.claude/`: `settings.json` (permisos y plugins habilitados) y `skills/`. `settings.local.json` no se versiona.
-
-No crees `CLAUDE.md` ni `CLAUDE.local.md`: si existen, Claude Code deja de leer `AGENTS.md`.
-
-### Obligatorio tras clonar
-
-Instalar el plugin de PrimeNG con alcance de proyecto (ver [Plugin de PrimeNG](#plugin-de-primeng)):
-
-```bash
-claude plugin install primeng@primeui --scope project
-```
-
-La skill `angular-developer` ya viene versionada y no requiere instalación.
-
-### Flujo
-
-1. **Spec**: enlazada desde el issue. Solo las features grandes de UI llevan spec en `docs/specs/`; si el cambio toca el
-   contrato, la spec vive en la API (ver [`AGENTS.md`](AGENTS.md#specs)).
-2. **Plan**: antes de tocar código.
-3. **Implementación con verificación**: `format:check`, `lint`, `test:ci` y `build` deben pasar.
-4. **Revisión con contexto fresco**: en una sesión nueva o un subagente, sin el historial de la implementación.
-5. **PR**: con la plantilla, CI en verde e integración con squash a `main`.
-
-### Herramientas opcionales
-
-Son de cada usuario y no se versionan. El repositorio funciona sin ellas.
-
-| Herramienta                                                                                                 | Para qué                                | Instalación                                                                                                             |
-| ----------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [ponytail](https://github.com/DietrichGebert/ponytail)                                                      | Cambios mínimos, sin código de sobra    | `claude plugin marketplace add DietrichGebert/ponytail` y `claude plugin install ponytail@ponytail`                     |
-| [Context7](https://context7.com)                                                                            | Documentación actual de librerías       | `claude plugin install context7@claude-plugins-official` (API key opcional en `CONTEXT7_API_KEY`)                       |
-| [LSP de TypeScript](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp) | Navegación de código y errores de tipos | `npm install -g typescript-language-server typescript` y `claude plugin install typescript-lsp@claude-plugins-official` |
-
-### Skill angular-developer
-
-La skill oficial [`angular-developer`](https://github.com/angular/skills) está versionada en `.claude/skills/` para
-Claude Code, y `skills-lock.json` registra la versión instalada. Hay que revisarla al subir de versión de Angular.
-
-Ver si hay una versión nueva:
-
-```bash
-npx skills check
-```
-
-Actualizarla:
-
-```bash
-npx skills update angular-developer
-```
-
-`update` también deja una copia en `.agents/`, que Claude Code no lee: bórrala antes de hacer commit.
-
-### Plugin de PrimeNG
-
-El plugin oficial [`primeng`](https://github.com/primefaces/primeui-plugins) está habilitado en `.claude/settings.json`,
-pero eso no lo descarga: cada clon debe instalarlo una vez (ver [Obligatorio tras clonar](#obligatorio-tras-clonar)).
-Ya incluye el MCP `@primeng/mcp`, así que no se agrega por separado. Su uso está sujeto a la
-[licencia de PrimeUI](https://primeui.dev/licenses). Para actualizarlo:
-
-```bash
-claude plugin marketplace update primeui
-claude plugin update primeng@primeui --scope project
-```
+- **Funcionalidad:** gráficas y estadísticas, autenticación con Google y mejoras de UX.
+- **Seguridad:** pasar la CSP de `Report-Only` a obligatoria.
+- **Operación:** una demo desplegada y despliegue continuo (CD).
+- **Proceso:** versionado, GitHub Releases y CHANGELOG (ya hay tags `v0.1.0`, `v1.0.0` y `v1.1.0`, pero ninguna
+  release); cobertura de pruebas con Vitest y su badge; `CONTRIBUTING.md`.
+- **Pruebas:** pruebas reales de componentes y páginas, y pruebas de extremo a extremo.
 
 ## API
 
-![Captura de pantalla de Swagger UI](docs/images/swagger-ui-overview.png)
-
-[Repositorio](https://github.com/JSamuelAP/oikonomia-api) de la API REST. Construida con Spring Boot 4 y PostgreSQL.
+[Repositorio](https://github.com/JSamuelAP/oikonomia-api) de la API REST, construida con Spring Boot 4 y PostgreSQL.
+Esta app funciona con la API a partir de su versión **v1.0.0**.
 
 ## Retos técnicos y lecciones aprendidas
 
@@ -423,11 +388,11 @@ claude plugin update primeng@primeui --scope project
 
 [![github badge](https://img.shields.io/badge/github-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JSamuelAP)
 
-[![email badge](https://img.shields.io/badge/email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sp4619168@gmail.com)
+[![email badge](https://img.shields.io/badge/email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aldana.samuel.aprogram@gmail.com)
 
 ## Licencia
 
-El código fuente de este proyecto está licenciado bajo la licencia [MIT](https://choosealicense.com/licenses/mit/).
+El código fuente de este proyecto tiene la licencia [MIT](LICENSE).
 
-Todos los recursos visuales (logotipos, imágenes, capturas de pantalla, marca personal) NO están cubiertos por esta
-licencia y no pueden reutilizarse sin permiso explícito.
+Los recursos visuales (logotipos, imágenes, capturas de pantalla, marca personal) NO están cubiertos por esta licencia:
+no los reutilices sin mi permiso explícito.

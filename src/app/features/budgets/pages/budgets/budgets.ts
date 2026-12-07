@@ -9,20 +9,19 @@ import { DialogModule } from 'primeng/dialog';
 import { of } from 'rxjs';
 
 import { injectMonthlyBalance } from '@shared/balance/inject-monthly-balance';
-import { BudgetBalanceSummary } from '@shared/balance/ui/budget-balance-summary/budget-balance-summary';
 import { CategoryStore } from '@shared/category/category.store';
 import { MonthPicker } from '@shared/ui/month-picker/month-picker';
 import { monthIndex } from '@shared/util/date';
+import { BudgetApiService } from '@budgets/data-access/budget-api.service';
 import { BudgetFacade } from '@budgets/data-access/budget.facade';
 import { CreateBudgetRequest } from '@budgets/data-access/models/create-budget-request';
 import { UpdateBudgetRequest } from '@budgets/data-access/models/update-budget-request';
+import { MonthlyBudget } from '@budgets/models/monthly-budget';
+import { BudgetBalanceSummary } from '@budgets/ui/budget-balance-summary/budget-balance-summary';
 import { BudgetDetailView } from '@budgets/ui/budget-detail-view/budget-detail-view';
 import { BudgetForm } from '@budgets/ui/budget-form/budget-form';
+import { BudgetTable } from '@budgets/ui/budget-table/budget-table';
 import { budgetStatus } from '@budgets/utils/budget-status';
-
-import { BudgetApiService } from '../../data-access/budget-api.service';
-import { MonthlyBudget } from '../../models/monthly-budget';
-import { BudgetTable } from '../../ui/budget-table/budget-table';
 
 type BudgetFormDialogState = { mode: 'create' } | { mode: 'edit'; budget: MonthlyBudget };
 

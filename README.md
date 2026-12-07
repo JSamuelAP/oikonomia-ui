@@ -83,8 +83,7 @@ flowchart LR
     layouts --> core
 ```
 
-`core` nunca importa de `features`. Hoy hay una excepción que tengo pendiente de corregir: `BudgetBalanceSummary`, en
-`shared`, usa un modelo y un componente de `budgets`.
+`core` nunca importa de `features`.
 
 Aquí no quise complicármela con arquitectura hexagonal, como en la API. Dudo mucho que llegue el momento de cambiar de
 dependencias, y Angular ya me da inyección de dependencias para aislar lo que haga falta.

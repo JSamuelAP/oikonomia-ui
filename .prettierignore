@@ -4,3 +4,6 @@ pnpm-lock.yaml
 yarn.lock
 
 .claude/skills/
+
+# Lo genera release-please con su propio formato
+CHANGELOG.md

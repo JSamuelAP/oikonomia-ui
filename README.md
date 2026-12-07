@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/JSamuelAP/oikonomia-ui/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/JSamuelAP/oikonomia-ui)](https://github.com/JSamuelAP/oikonomia-ui/releases/latest)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 
 Oikonomía es la app con la que llevo el control de mis ingresos, gastos y presupuestos mensuales. Este repositorio es
@@ -207,16 +208,16 @@ sequenceDiagram
 
 ## Seguridad
 
-| Amenaza                  | Mitigación                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Robo de tokens por XSS   | Guardo el access token solo en memoria (un signal), nunca en `localStorage` ni `sessionStorage`. El refresh token viaja en una cookie `HttpOnly` que gestiona el navegador: no la leo ni la guardo, solo envío las peticiones de auth con `withCredentials`.                                                                                         |
-| Renovaciones simultáneas | `TokenRefreshService` comparte una única petición a `/auth/refresh` en vuelo y el interceptor reintenta cada petición una sola vez. Sin esto, dos renovaciones a la vez harían que la API detectara reutilización y cerrara todas las sesiones.                                                                                                      |
-| Enumeración de usuarios  | El login muestra un mensaje genérico, sin distinguir entre usuario inexistente y contraseña incorrecta. El registro sí avisa si el correo ya tiene cuenta, porque la API responde `409`.                                                                                                                                                             |
-| Sesión que queda abierta | El logout limpia el token y los datos del usuario en memoria aunque la petición al servidor falle. Los guards protegen los layouts según el estado de la sesión.                                                                                                                                                                                     |
-| Clickjacking y cabeceras | nginx envía `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`, y oculta su versión (`server_tokens off`). La CSP está en modo `Report-Only` mientras valido que no rompe PrimeNG ni la carga de estilos de Angular.                                                                                        |
-| Contenedor comprometido  | La imagen se construye en dos etapas: la final solo contiene nginx y los estáticos, sin Node ni `node_modules`, y nginx corre con un usuario sin privilegios en el puerto 8080.                                                                                                                                                                      |
-| Cadena de suministro     | Fijo por commit SHA las acciones de terceros (hoy las de `docker/*`), porque un tag puede moverse o comprometerse; las de GitHub (`actions/*`, `github/*`) van por tag mayor. La imagen instala con `npm ci --ignore-scripts` para no ejecutar scripts de dependencias. Dependabot y CodeQL completan el resto ([Calidad y CI/CD](#calidad-y-cicd)). |
-| Licencia de PrimeUI      | No la versiono. En local vive en `environment.local.ts` y en CI genero `environment.ts` desde una variable de GitHub. Como PrimeNG la valida en el cliente, la clave termina en el bundle publicado: solo evito que quede en el código fuente.                                                                                                       |
+| Amenaza                  | Mitigación                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Robo de tokens por XSS   | Guardo el access token solo en memoria (un signal), nunca en `localStorage` ni `sessionStorage`. El refresh token viaja en una cookie `HttpOnly` que gestiona el navegador: no la leo ni la guardo, solo envío las peticiones de auth con `withCredentials`.                                                                                               |
+| Renovaciones simultáneas | `TokenRefreshService` comparte una única petición a `/auth/refresh` en vuelo y el interceptor reintenta cada petición una sola vez. Sin esto, dos renovaciones a la vez harían que la API detectara reutilización y cerrara todas las sesiones.                                                                                                            |
+| Enumeración de usuarios  | El login muestra un mensaje genérico, sin distinguir entre usuario inexistente y contraseña incorrecta. El registro sí avisa si el correo ya tiene cuenta, porque la API responde `409`.                                                                                                                                                                   |
+| Sesión que queda abierta | El logout limpia el token y los datos del usuario en memoria aunque la petición al servidor falle. Los guards protegen los layouts según el estado de la sesión.                                                                                                                                                                                           |
+| Clickjacking y cabeceras | nginx envía `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`, y oculta su versión (`server_tokens off`). La CSP está en modo `Report-Only` mientras valido que no rompe PrimeNG ni la carga de estilos de Angular.                                                                                              |
+| Contenedor comprometido  | La imagen se construye en dos etapas: la final solo contiene nginx y los estáticos, sin Node ni `node_modules`, y nginx corre con un usuario sin privilegios en el puerto 8080.                                                                                                                                                                            |
+| Cadena de suministro     | Fijo por commit SHA las acciones de terceros (`docker/*` y release-please), porque un tag puede moverse o comprometerse; las de GitHub (`actions/*`, `github/*`) van por tag mayor. La imagen instala con `npm ci --ignore-scripts` para no ejecutar scripts de dependencias. Dependabot y CodeQL completan el resto ([Calidad y CI/CD](#calidad-y-cicd)). |
+| Licencia de PrimeUI      | No la versiono. En local vive en `environment.local.ts` y en CI genero `environment.ts` desde una variable de GitHub. Como PrimeNG la valida en el cliente, la clave termina en el bundle publicado: solo evito que quede en el código fuente.                                                                                                             |
 
 Además, `index.html` nunca se cachea, los bundles con hash y `media/` son inmutables, y un chunk inexistente devuelve
 404 en lugar de `index.html`.
@@ -255,6 +256,10 @@ Me gusta que las decisiones de formato y estilo las tomen las herramientas. Así
 - **Dependabot:** cada semana abre PRs para actualizar las dependencias de npm, las acciones de GitHub Actions y la
   imagen de Docker. Ignoro las versiones mayores de Angular y TypeScript, porque requieren una migración coordinada con
   `ng update`.
+- **Releases:** release-please lee los títulos de los PR (Conventional Commits) y mantiene abierto un Release PR que
+  acumula el CHANGELOG y la nueva versión (`fix` sube el patch, `feat` el minor y `!` el major). Al mergearlo crea el
+  tag y la GitHub Release, y publica la imagen en GHCR (`ghcr.io/jsamuelap/oikonomia-ui`, con tags `X.Y.Z`, `X.Y` y
+  `latest`).
 - **Docker:** imagen multietapa que corre nginx con un usuario sin privilegios y declara su `HEALTHCHECK`.
 - **Rama `main` protegida:** solo recibe cambios por PR, con los checks `Quality checks`, `Build` y `Docker image` en
   verde, integración con squash e historial lineal.
@@ -337,6 +342,7 @@ export const environment = {
 | `npm run cleanup:angular`                                                                    | Eliminar imports de Angular sin usar                                 |
 | `docker build --build-arg BUILD_CONFIGURATION=local -t oikonomia-ui .`                       | Construir la imagen con la configuración `local`                     |
 | `docker run --rm -p 8080:8080 -e API_UPSTREAM=http://host.docker.internal:8081 oikonomia-ui` | Levantar la imagen contra la API de tu máquina                       |
+| `docker pull ghcr.io/jsamuelap/oikonomia-ui:latest`                                          | Descargar la imagen de la última release                             |
 
 ### Puertos
 
@@ -357,8 +363,7 @@ export const environment = {
 - **Funcionalidad:** gráficas y estadísticas, autenticación con Google y mejoras de UX.
 - **Seguridad:** pasar la CSP de `Report-Only` a obligatoria.
 - **Operación:** una demo desplegada y despliegue continuo (CD).
-- **Proceso:** versionado, GitHub Releases y CHANGELOG (ya hay tags `v0.1.0`, `v1.0.0` y `v1.1.0`, pero ninguna
-  release); cobertura de pruebas con Vitest y su badge; `CONTRIBUTING.md`.
+- **Proceso:** cobertura de pruebas con Vitest y su badge; `CONTRIBUTING.md`.
 - **Pruebas:** pruebas reales de componentes y páginas, y pruebas de extremo a extremo.
 
 ## API

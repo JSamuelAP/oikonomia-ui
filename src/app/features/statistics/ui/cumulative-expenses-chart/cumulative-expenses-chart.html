@@ -1,0 +1,12 @@
+@if (isEmpty()) {
+  <p class="text-muted-color py-8 text-center">No hay gastos ni presupuesto de gastos en este mes.</p>
+} @else {
+  <app-chart
+    type="line"
+    [data]="data()"
+    [options]="options"
+    class="h-72"
+    role="img"
+    aria-label="Gráfico del gasto acumulado por día del mes comparado con el gasto presupuestado"
+  />
+}

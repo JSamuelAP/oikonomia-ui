@@ -43,4 +43,28 @@
       }
     }
   </section>
+
+  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="cumulative-expenses-title">
+    <h2 id="cumulative-expenses-title" class="mb-4 text-2xl font-semibold">Gasto acumulado del mes</h2>
+    @switch (cumulativeStatus()) {
+      @case ('loading') {
+        <p-skeleton height="18rem" />
+      }
+      @case ('error') {
+        <p-message severity="error" variant="outlined">
+          <div class="flex flex-wrap items-center gap-2">
+            <span>No se pudo cargar el gasto del mes.</span>
+            <button pButton size="small" [text]="true" (onClick)="reloadCumulative()">Reintentar</button>
+          </div>
+        </p-message>
+      }
+      @default {
+        <app-cumulative-expenses-chart
+          [transactions]="transactions.value()"
+          [month]="currentMonth()"
+          [budget]="balance.value()?.expense?.expected ?? 0"
+        />
+      }
+    }
+  </section>
 </div>

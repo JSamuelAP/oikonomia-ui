@@ -45,6 +45,7 @@ import { Transaction } from '@transactions/models/transaction';
 })
 export class TransactionTable {
   readonly transactions = input<Transaction[]>([]);
+  readonly monthClosed = input<boolean>(false);
   readonly show = output<Transaction>();
   readonly edit = output<Transaction>();
   readonly delete = output<Transaction>();

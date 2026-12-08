@@ -17,7 +17,7 @@ export function budgetVsActualChartData(
     .filter((b) => b.category.flowType === 'EXPENSE')
     .sort((a, b) => a.remainingAmount - b.remainingAmount);
   return {
-    labels: expenses.map((b) => b.category.name),
+    labels: expenses.map((b) => b.category.name + (b.category.deleted ? ' (eliminada)' : '')),
     datasets: [
       { label: 'Esperado', data: expenses.map((b) => b.expectedAmount), backgroundColor: colors.expected },
       {

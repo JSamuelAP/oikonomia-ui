@@ -53,9 +53,16 @@
     @let flow = budget.category.flowType;
     <tr>
       <td>
-        <p-tag [severity]="flowTypeDisplay[flow].severity" class="text-nowrap">
-          <svg [pIcon]="flowTypeDisplay[flow].icon"></svg>
+        <p-tag
+          [severity]="flowTypeDisplay[flow].severity"
+          class="text-nowrap"
+          [class.line-through]="budget.category.deleted"
+        >
+          <svg [pIcon]="flowTypeDisplay[flow].icon" aria-hidden="true"></svg>
           {{ budget.category.name }}
+          @if (budget.category.deleted) {
+            <span class="sr-only">(Categoría eliminada)</span>
+          }
         </p-tag>
       </td>
       <td>

@@ -3,9 +3,12 @@
     <span class="font-display text-primary mb-2 block text-5xl font-bold">{{
       transaction().amount | currency: 'MXN'
     }}</span>
-    <p-tag [severity]="flowTypeDisplay().severity">
-      <svg [pIcon]="flowTypeDisplay().icon"></svg>
+    <p-tag [severity]="flowTypeDisplay().severity" [class.line-through]="transaction().category.deleted">
+      <svg [pIcon]="flowTypeDisplay().icon" aria-hidden="true"></svg>
       {{ transaction().category.name }}
+      @if (transaction().category.deleted) {
+        <span class="sr-only">(Categoría eliminada)</span>
+      }
     </p-tag>
     <span class="text-accent mt-2 block">{{ transaction().date | date: "EEEE d 'de' MMMM 'de' yyyy" }}</span>
   </div>

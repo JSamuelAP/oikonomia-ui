@@ -5,7 +5,13 @@ import { budgetVsActualChartData } from './budget-vs-actual-chart';
 
 const colors = { expected: 'gray', actual: 'blue', over: 'red' };
 
-function budget(name: string, flowType: FlowType, expectedAmount: number, actualAmount: number): MonthlyBudget {
+function budget(
+  name: string,
+  flowType: FlowType,
+  expectedAmount: number,
+  actualAmount: number,
+  deleted = false,
+): MonthlyBudget {
   return {
     id: name,
     month: 1,
@@ -13,7 +19,7 @@ function budget(name: string, flowType: FlowType, expectedAmount: number, actual
     expectedAmount,
     actualAmount,
     remainingAmount: expectedAmount - actualAmount,
-    category: { id: name, name, flowType, deleted: false },
+    category: { id: name, name, flowType, deleted },
   };
 }
 
@@ -53,6 +59,12 @@ describe('budgetVsActualChartData', () => {
 
     expect(data.labels).toEqual(['Comida']);
     expect(data.datasets.map((d) => d.data)).toEqual([[500], [100]]);
+  });
+
+  it('marks deleted categories in the label', () => {
+    const data = budgetVsActualChartData([budget('Gimnasio', 'EXPENSE', 300, 100, true)], colors);
+
+    expect(data.labels).toEqual(['Gimnasio (eliminada)']);
   });
 
   it('returns no labels when there are no budgets', () => {

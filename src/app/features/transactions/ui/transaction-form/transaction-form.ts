@@ -1,4 +1,4 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, effect, input, linkedSignal, output } from '@angular/core';
 import {
   form,
   FormField,
@@ -22,6 +22,7 @@ import { Category } from '@shared/category/models/category';
 import { CategorySelect } from '@shared/category/ui/category-select/category-select';
 import { FieldErrors } from '@shared/ui/field-errors/field-errors';
 import { formatDateOnly, parseDateOnly, startOfDay } from '@shared/util/date';
+import { notDeletedCategory } from '@shared/util/validators';
 import { CreateTransactionRequest } from '@transactions/data-access/models/create-transaction-request';
 import { Transaction } from '@transactions/models/transaction';
 import { TransactionFormValue } from '@transactions/ui/transaction-form/transaction-form-value';
@@ -71,6 +72,7 @@ export class TransactionForm {
       max(path.amount, this.AMOUNT_MAX);
 
       required(path.categoryId, { when: ({ state }) => state.touched(), message: 'Categoría requerida.' });
+      notDeletedCategory(path.categoryId, () => this.initialValue()?.category);
 
       maxLength(path.notes, this.NOTES_MAX_LENGTH);
     },
@@ -86,6 +88,13 @@ export class TransactionForm {
       },
     },
   );
+
+  constructor() {
+    // El valor inválido no lo puso el usuario: mostrar el motivo desde que se abre el formulario.
+    effect(() => {
+      if (this.initialValue()?.category.deleted) this.transactionForm.categoryId().markAsTouched();
+    });
+  }
 
   private toFormValue(transaction: Transaction): TransactionFormValue {
     const { date, amount, notes, category } = transaction;

@@ -8,6 +8,7 @@ import { FloatLabel } from 'primeng/floatlabel';
 import { SelectModule } from 'primeng/select';
 
 import { Category } from '@shared/category/models/category';
+import { CategoryReference } from '@shared/category/models/category-reference';
 import { FLOW_TYPE_DISPLAY, FlowType } from '@shared/models/flow-type';
 
 let nextId = 0;
@@ -24,6 +25,8 @@ export class CategorySelect implements FormValueControl<string> {
   readonly invalid = input(false);
 
   readonly categories = input.required<Category[]>();
+  /** Categoría actual del registro editado; si fue eliminada se muestra como opción deshabilitada. */
+  readonly current = input<CategoryReference>();
   readonly label = input('Categoría');
 
   protected readonly inputId = `category-select-${nextId++}`;
@@ -36,7 +39,16 @@ export class CategorySelect implements FormValueControl<string> {
   );
 
   private toSelectItems(categories: Category[], flowType: FlowType): SelectItem<string>[] {
-    return categories.filter((c) => c.flowType === flowType).map((c) => this.toSelectItem(c));
+    const current = this.current();
+    // La lista activa puede estar desactualizada: si la API dice que la actual fue eliminada, gana esa versión.
+    const deletedId = current?.deleted ? current.id : undefined;
+    const items = categories
+      .filter((c) => c.flowType === flowType && c.id !== deletedId)
+      .map((c) => this.toSelectItem(c));
+    if (current?.deleted && current.flowType === flowType) {
+      items.push({ ...this.toSelectItem(current), label: `${current.name} (eliminada)`, disabled: true });
+    }
+    return items;
   }
 
   private toSelectItem(category: Category): SelectItem<string> {

@@ -4,43 +4,69 @@
     <app-month-picker [(selectedDate)]="currentMonth" [maxDate]="today" />
   </div>
 
-  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="budget-vs-actual-title">
-    <h2 id="budget-vs-actual-title" class="mb-4 text-2xl font-semibold">Presupuesto vs. real por categoría</h2>
-    @switch (budgets.status()) {
+  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="cumulative-expenses-title">
+    <h2 id="cumulative-expenses-title" class="mb-4 text-2xl font-semibold">Gasto acumulado del mes</h2>
+    @switch (cumulativeStatus()) {
       @case ('loading') {
-        <p-skeleton height="16rem" />
+        <p-skeleton height="18rem" />
       }
       @case ('error') {
         <p-message severity="error" variant="outlined">
           <div class="flex flex-wrap items-center gap-2">
-            <span>No se pudieron cargar los presupuestos.</span>
-            <button pButton size="small" [text]="true" (onClick)="budgets.reload()">Reintentar</button>
+            <span>No se pudo cargar el gasto del mes.</span>
+            <button pButton size="small" [text]="true" (onClick)="reloadCumulative()">Reintentar</button>
           </div>
         </p-message>
       }
       @default {
-        <app-budget-vs-actual-chart [budgets]="budgets.value()" />
+        <app-cumulative-expenses-chart
+          [transactions]="transactions.value()"
+          [month]="currentMonth()"
+          [budget]="balance.value()?.expense?.expected ?? 0"
+        />
       }
     }
   </section>
 
-  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="expenses-by-category-title">
-    <h2 id="expenses-by-category-title" class="mb-4 text-2xl font-semibold">Gasto por categoría</h2>
-    @switch (transactions.status()) {
-      @case ('loading') {
-        <p-skeleton height="16rem" />
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="budget-vs-actual-title">
+      <h2 id="budget-vs-actual-title" class="mb-4 text-2xl font-semibold">Presupuesto vs. real por categoría</h2>
+      @switch (budgets.status()) {
+        @case ('loading') {
+          <p-skeleton height="16rem" />
+        }
+        @case ('error') {
+          <p-message severity="error" variant="outlined">
+            <div class="flex flex-wrap items-center gap-2">
+              <span>No se pudieron cargar los presupuestos.</span>
+              <button pButton size="small" [text]="true" (onClick)="budgets.reload()">Reintentar</button>
+            </div>
+          </p-message>
+        }
+        @default {
+          <app-budget-vs-actual-chart [budgets]="budgets.value()" />
+        }
       }
-      @case ('error') {
-        <p-message severity="error" variant="outlined">
-          <div class="flex flex-wrap items-center gap-2">
-            <span>No se pudieron cargar las transacciones.</span>
-            <button pButton size="small" [text]="true" (onClick)="transactions.reload()">Reintentar</button>
-          </div>
-        </p-message>
+    </section>
+
+    <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="expenses-by-category-title">
+      <h2 id="expenses-by-category-title" class="mb-4 text-2xl font-semibold">Gasto por categoría</h2>
+      @switch (transactions.status()) {
+        @case ('loading') {
+          <p-skeleton height="16rem" />
+        }
+        @case ('error') {
+          <p-message severity="error" variant="outlined">
+            <div class="flex flex-wrap items-center gap-2">
+              <span>No se pudieron cargar las transacciones.</span>
+              <button pButton size="small" [text]="true" (onClick)="transactions.reload()">Reintentar</button>
+            </div>
+          </p-message>
+        }
+        @default {
+          <app-expenses-by-category-chart [transactions]="transactions.value()" />
+        }
       }
-      @default {
-        <app-expenses-by-category-chart [transactions]="transactions.value()" />
-      }
-    }
-  </section>
+    </section>
+  </div>
 </div>

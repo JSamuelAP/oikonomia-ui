@@ -10,7 +10,9 @@ su cliente web: una SPA con Angular, PrimeNG y Tailwind, organizada por features
 propio y como proyecto de portafolio: si llegaste aquí para conocer mi trabajo, en cada sección explico qué decidí y por
 qué.
 
-![Captura de pantalla de la página de transacciones](docs/images/frontend-overview.png)
+![Captura de pantalla de la página de transacciones](docs/images/transactions-page.png)
+
+![Captura de pantalla de la página de estadísticas](docs/images/statistics-page.png)
 
 ## Contenido
 
@@ -55,6 +57,7 @@ Lo que tengo pensado está en el [Roadmap](#roadmap).
 - Gestión de categorías de ingresos y gastos.
 - Gestión de transacciones por mes y balance mensual.
 - Gestión de presupuestos mensuales por categoría y su balance.
+- Estadísticas del mes: presupuesto vs. real por categoría, gasto por categoría y gasto acumulado frente al presupuesto.
 
 ## Stack
 
@@ -62,6 +65,7 @@ Lo que tengo pensado está en el [Roadmap](#roadmap).
 | ----------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Framework y formularios | Angular 22, Signal Forms                          | Angular es mi framework frontend favorito: es muy completo. Con Signal Forms los formularios usan signals.    |
 | UI                      | PrimeNG 22, Tailwind CSS 4, `tailwindcss-primeui` | Los componentes de PrimeNG me facilitan mucho construir interfaces, y Tailwind los ajusta sin pelear con CSS. |
+| Gráficos                | Chart.js                                          | Directo, con un componente propio: `p-chart` está deprecado y un envoltorio no vale otra dependencia.         |
 | Pruebas                 | Vitest, jsdom                                     | Es el runner que trae Angular por defecto y corre sin navegador.                                              |
 | Calidad de código       | ESLint, Prettier, husky, lint-staged, commitlint  | Me ayudan a mantener el código formateado, a detectar posibles bugs y a escribir buenos commits.              |
 | DevOps                  | GitHub Actions, Dependabot, Docker, nginx         | CI en cada PR, dependencias al día y una imagen lista para el día que despliegue.                             |
@@ -198,6 +202,7 @@ sequenceDiagram
 │   │       ├── auth/
 │   │       ├── budgets/
 │   │       ├── categories/
+│   │       ├── statistics/
 │   │       └── transactions/
 │   └── environments/
 ├── AGENTS.md                                 Instrucciones para agentes de código
@@ -227,13 +232,14 @@ privados de vulnerabilidades.
 
 ## Pruebas
 
-Hoy hay 52 pruebas, y siendo honesto, todas son de humo: comprueban que cada componente, servicio, guard, pipe e
-interceptor se crea.
+Hoy hay 63 pruebas, y siendo honesto, la mayoría son de humo: comprueban que cada componente, servicio, guard, pipe e
+interceptor se crea. Las excepciones son las de `statistics/utils`, que validan el cálculo de los datos de cada gráfico.
 
 | Tipo              | Herramientas             | Qué valida                                                                                                                                  |
 | ----------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Humo              | Vitest, jsdom, `TestBed` | Que cada artefacto se crea con sus dependencias e `input` obligatorios.                                                                     |
 | Páginas con HTTP  | `HttpTestingController`  | Que las páginas de transacciones, presupuestos y categorías se crean. Respondo las peticiones pendientes para que no salgan a una API real. |
+| Unitarias         | Vitest                   | Los datos de los gráficos: totales por categoría, presupuesto vs. real, acumulado por día y corte en el día de hoy.                         |
 | Componentes       | —                        | Pendiente: comportamiento de formularios, diálogos y estados de carga, vacío y error.                                                       |
 | Extremo a extremo | —                        | Pendiente.                                                                                                                                  |
 
@@ -360,7 +366,7 @@ export const environment = {
 
 ## Roadmap
 
-- **Funcionalidad:** gráficas y estadísticas, autenticación con Google y mejoras de UX.
+- **Funcionalidad:** tendencias de varios meses (necesitan un endpoint de rango en la API), autenticación con Google y mejoras de UX.
 - **Seguridad:** pasar la CSP de `Report-Only` a obligatoria.
 - **Operación:** una demo desplegada y despliegue continuo (CD).
 - **Proceso:** cobertura de pruebas con Vitest y su badge; `CONTRIBUTING.md`.
@@ -385,6 +391,7 @@ Esta app funciona con la API a partir de su versión **v1.0.0**.
 | Los tests se quedaban 10 s en `whenStable()`                         | Un `resource` con la petición sin responder mantiene la aplicación inestable                                                            | Responder cada petición pendiente con `HttpTestingController`                                                             |
 | Un texto con solo espacios pasaba `minLength`                        | `minLength` cuenta los espacios                                                                                                         | Validador `notBlank`, que solo actúa si hay contenido (para no duplicar el mensaje de `required`), y `trim()` al enviar   |
 | `semantic.secondary` no compila en el tema                           | `semantic` tiene una forma fija en Aura; solo `primitive` admite paletas nuevas                                                         | Paletas propias en `primitive` y referencias por token desde `semantic`                                                   |
+| Los colores del tema no se aplicaban en los gráficos                 | El canvas no entiende `var()` ni `light-dark()` de los tokens de PrimeNG                                                                | `themeColor()` resuelve el color con un elemento de prueba y `getComputedStyle`                                           |
 
 ## Contacto
 

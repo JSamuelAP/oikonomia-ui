@@ -1,7 +1,7 @@
 import { Component, computed, DEFAULT_CURRENCY_CODE, inject, input, LOCALE_ID } from '@angular/core';
 import { ChartData, Chart as ChartJs, ChartOptions } from 'chart.js';
 
-import { Chart } from '@shared/ui/chart/chart';
+import { Chart, themeColor } from '@shared/ui/chart/chart';
 import { MonthlyBudget } from '@budgets/models/monthly-budget';
 import { budgetVsActualChartData } from '@statistics/utils/budget-vs-actual-chart';
 
@@ -25,20 +25,10 @@ export class BudgetVsActualChart {
     maximumFractionDigits: 0,
   });
 
-  // shortcut: colors are read once from the PrimeNG theme, recompute if the app gets a runtime theme switch.
-  private readonly color = (name: string) => {
-    const probe = document.createElement('span');
-    probe.style.color = `var(${name})`;
-    document.body.append(probe);
-    // The browser resolves light-dark() and nested var(), which the canvas does not accept raw.
-    const value = getComputedStyle(probe).color;
-    probe.remove();
-    return value;
-  };
   private readonly colors = {
-    expected: this.color('--p-primary-300'),
-    actual: this.color('--p-primary-color'),
-    over: this.color('--p-red-900'),
+    expected: themeColor('--p-primary-300'),
+    actual: themeColor('--p-primary-color'),
+    over: themeColor('--p-red-900'),
   };
 
   protected readonly data = computed(() => budgetVsActualChartData(this.budgets(), this.colors) as ChartData);
@@ -52,7 +42,7 @@ export class BudgetVsActualChart {
     plugins: {
       legend: {
         labels: {
-          color: this.color('--p-text-color'),
+          color: themeColor('--p-text-color'),
           usePointStyle: true,
           pointStyle: 'circle',
           // "Real" has one color per bar, so its swatch is fixed and "Excedido" explains the other color.
@@ -73,11 +63,11 @@ export class BudgetVsActualChart {
       x: {
         beginAtZero: true,
         border: { display: false },
-        ticks: { color: this.color('--p-text-muted-color'), callback: (value) => this.axisFormatter.format(+value) },
-        grid: { color: this.color('--p-content-border-color') },
+        ticks: { color: themeColor('--p-text-muted-color'), callback: (value) => this.axisFormatter.format(+value) },
+        grid: { color: themeColor('--p-content-border-color') },
       },
       y: {
-        ticks: { color: this.color('--p-text-color') },
+        ticks: { color: themeColor('--p-text-color') },
         grid: { display: false },
       },
     },

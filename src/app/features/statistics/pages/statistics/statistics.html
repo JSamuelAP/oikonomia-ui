@@ -23,4 +23,24 @@
       }
     }
   </section>
+
+  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="expenses-by-category-title">
+    <h2 id="expenses-by-category-title" class="mb-4 text-2xl font-semibold">Gasto por categoría</h2>
+    @switch (transactions.status()) {
+      @case ('loading') {
+        <p-skeleton height="16rem" />
+      }
+      @case ('error') {
+        <p-message severity="error" variant="outlined">
+          <div class="flex flex-wrap items-center gap-2">
+            <span>No se pudieron cargar las transacciones.</span>
+            <button pButton size="small" [text]="true" (onClick)="transactions.reload()">Reintentar</button>
+          </div>
+        </p-message>
+      }
+      @default {
+        <app-expenses-by-category-chart [transactions]="transactions.value()" />
+      }
+    }
+  </section>
 </div>

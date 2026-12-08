@@ -1,0 +1,12 @@
+@if (data().labels?.length) {
+  <app-chart
+    type="bar"
+    [data]="data()"
+    [options]="options"
+    [style.height.px]="height()"
+    role="img"
+    aria-label="Gráfico del total gastado por categoría, de mayor a menor"
+  />
+} @else {
+  <p class="text-muted-color py-8 text-center">No hay gastos registrados en este mes.</p>
+}

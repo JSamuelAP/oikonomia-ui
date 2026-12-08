@@ -62,3 +62,14 @@ export class Chart {
     inject(DestroyRef).onDestroy(() => this.chart?.destroy());
   }
 }
+
+// shortcut: colors are read when called, recompute if the app gets a runtime theme switch.
+export function themeColor(name: string): string {
+  const probe = document.createElement('span');
+  probe.style.color = `var(${name})`;
+  document.body.append(probe);
+  // The browser resolves light-dark() and nested var(), which the canvas does not accept raw.
+  const value = getComputedStyle(probe).color;
+  probe.remove();
+  return value;
+}

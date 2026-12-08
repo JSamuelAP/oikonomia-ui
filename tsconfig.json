@@ -18,6 +18,7 @@
       "@auth/*": ["./src/app/features/auth/*"],
       "@budgets/*": ["./src/app/features/budgets/*"],
       "@categories/*": ["./src/app/features/categories/*"],
+      "@statistics/*": ["./src/app/features/statistics/*"],
       "@transactions/*": ["./src/app/features/transactions/*"],
       "@shared/*": ["./src/app/shared/*"],
       "@environments/*": ["./src/environments/*"],

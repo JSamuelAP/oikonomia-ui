@@ -21,6 +21,7 @@
     "^@auth/(.*)$",
     "^@budgets/(.*)$",
     "^@categories/(.*)$",
+    "^@statistics/(.*)$",
     "^@transactions/(.*)$",
     "",
     "^[./]"

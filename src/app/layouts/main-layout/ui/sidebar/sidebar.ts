@@ -15,5 +15,6 @@ export class Sidebar {
     { icon: 'receipt', label: 'Transacciones', path: 'transactions' },
     { icon: 'wallet', label: 'Presupuestos', path: 'budgets' },
     { icon: 'tags', label: 'Categorías', path: 'categories' },
+    { icon: 'chart-bar', label: 'Estadísticas', path: 'statistics' },
   ];
 }

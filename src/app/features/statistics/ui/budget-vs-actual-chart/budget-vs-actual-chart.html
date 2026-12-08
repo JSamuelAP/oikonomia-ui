@@ -1,0 +1,12 @@
+@if (data().labels?.length) {
+  <app-chart
+    type="bar"
+    [data]="data()"
+    [options]="options"
+    [style.height.px]="height()"
+    role="img"
+    aria-label="Gráfico de presupuesto esperado contra gasto real por categoría"
+  />
+} @else {
+  <p class="text-muted-color py-8 text-center">No hay presupuestos de gasto para este mes.</p>
+}

@@ -1,0 +1,26 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+    <h1 class="text-primary text-4xl font-bold">Estadísticas</h1>
+    <app-month-picker [(selectedDate)]="currentMonth" [maxDate]="today" />
+  </div>
+
+  <section class="bg-surface-0 border-surface mb-0.5 p-4 shadow-xs" aria-labelledby="budget-vs-actual-title">
+    <h2 id="budget-vs-actual-title" class="mb-4 text-2xl font-semibold">Presupuesto vs. real por categoría</h2>
+    @switch (budgets.status()) {
+      @case ('loading') {
+        <p-skeleton height="16rem" />
+      }
+      @case ('error') {
+        <p-message severity="error" variant="outlined">
+          <div class="flex flex-wrap items-center gap-2">
+            <span>No se pudieron cargar los presupuestos.</span>
+            <button pButton size="small" [text]="true" (onClick)="budgets.reload()">Reintentar</button>
+          </div>
+        </p-message>
+      }
+      @default {
+        <app-budget-vs-actual-chart [budgets]="budgets.value()" />
+      }
+    }
+  </section>
+</div>

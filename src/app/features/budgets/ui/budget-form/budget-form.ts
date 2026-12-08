@@ -1,4 +1,4 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, effect, input, linkedSignal, output } from '@angular/core';
 import { form, FormField, FormRoot, max, maxDate, min, required, ValidationError } from '@angular/forms/signals';
 import { Spinner } from '@primeicons/angular/spinner';
 import { AutoFocusModule } from 'primeng/autofocus';
@@ -12,6 +12,7 @@ import { Category } from '@shared/category/models/category';
 import { CategorySelect } from '@shared/category/ui/category-select/category-select';
 import { FieldErrors } from '@shared/ui/field-errors/field-errors';
 import { startOfDay } from '@shared/util/date';
+import { notDeletedCategory } from '@shared/util/validators';
 import { CreateBudgetRequest } from '@budgets/data-access/models/create-budget-request';
 import { MonthlyBudget } from '@budgets/models/monthly-budget';
 
@@ -61,6 +62,7 @@ export class BudgetForm {
       max(path.expectedAmount, this.AMOUNT_MAX);
 
       required(path.categoryId, { when: ({ state }) => state.touched(), message: 'Categoría requerida.' });
+      notDeletedCategory(path.categoryId, () => this.initialValue()?.category);
     },
     {
       submission: {
@@ -78,6 +80,13 @@ export class BudgetForm {
       },
     },
   );
+
+  constructor() {
+    // El valor inválido no lo puso el usuario: mostrar el motivo desde que se abre el formulario.
+    effect(() => {
+      if (this.initialValue()?.category.deleted) this.budgetForm.categoryId().markAsTouched();
+    });
+  }
 
   private toFormValue(budget: MonthlyBudget): BudgetFormValue {
     const { month, year, expectedAmount, category } = budget;

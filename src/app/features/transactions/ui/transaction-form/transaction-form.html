@@ -17,7 +17,11 @@
     <app-field-errors [field]="transactionForm.date" />
   </div>
   <div>
-    <app-category-select [formField]="transactionForm.categoryId" [categories]="categories()" />
+    <app-category-select
+      [formField]="transactionForm.categoryId"
+      [categories]="categories()"
+      [current]="initialValue()?.category"
+    />
     <app-field-errors [field]="transactionForm.categoryId" />
   </div>
   <div>

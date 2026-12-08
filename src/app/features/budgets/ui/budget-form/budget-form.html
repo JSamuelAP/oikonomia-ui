@@ -18,7 +18,11 @@
     <app-field-errors [field]="budgetForm.month" />
   </div>
   <div>
-    <app-category-select [formField]="budgetForm.categoryId" [categories]="categories()" />
+    <app-category-select
+      [formField]="budgetForm.categoryId"
+      [categories]="categories()"
+      [current]="initialValue()?.category"
+    />
     <app-field-errors [field]="budgetForm.categoryId" />
   </div>
   <div>

@@ -1,6 +1,6 @@
 <p-floatlabel variant="on">
   <p-select
-    inputId="inputId"
+    [inputId]="inputId"
     [ngModel]="value()"
     (ngModelChange)="value.set($event)"
     (onBlur)="touched.set(true)"
@@ -30,5 +30,5 @@
       </div>
     </ng-template>
   </p-select>
-  <label for="category">Categoría</label>
+  <label [for]="inputId">{{ label() }}</label>
 </p-floatlabel>

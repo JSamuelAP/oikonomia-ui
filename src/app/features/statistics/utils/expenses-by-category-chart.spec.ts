@@ -35,7 +35,7 @@ describe('expensesByCategoryChartData', () => {
       'blue',
     );
 
-    expect(data.labels).toEqual(['Gimnasio']);
+    expect(data.labels).toEqual(['Gimnasio (eliminada)']);
     expect(data.datasets[0].data).toEqual([40]);
   });
 

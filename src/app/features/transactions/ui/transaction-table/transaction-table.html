@@ -60,9 +60,16 @@
         </span>
       </td>
       <td>
-        <p-tag [severity]="flowTypeDisplay[flow].severity" class="text-nowrap">
-          <svg [pIcon]="flowTypeDisplay[flow].icon"></svg>
+        <p-tag
+          [severity]="flowTypeDisplay[flow].severity"
+          class="text-nowrap"
+          [class.line-through]="transaction.category.deleted"
+        >
+          <svg [pIcon]="flowTypeDisplay[flow].icon" aria-hidden="true"></svg>
           {{ transaction.category.name }}
+          @if (transaction.category.deleted) {
+            <span class="sr-only">(Categoría eliminada)</span>
+          }
         </p-tag>
       </td>
       <td>{{ transaction.notes }}</td>

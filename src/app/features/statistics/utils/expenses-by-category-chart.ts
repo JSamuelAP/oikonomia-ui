@@ -10,7 +10,10 @@ export function expensesByCategoryChartData(
   const totals = new Map<string, { name: string; total: number }>();
   for (const { amount, category } of transactions) {
     if (category.flowType !== 'EXPENSE') continue;
-    const entry = totals.get(category.id) ?? { name: category.name, total: 0 };
+    const entry = totals.get(category.id) ?? {
+      name: category.name + (category.deleted ? ' (eliminada)' : ''),
+      total: 0,
+    };
     entry.total += amount;
     totals.set(category.id, entry);
   }

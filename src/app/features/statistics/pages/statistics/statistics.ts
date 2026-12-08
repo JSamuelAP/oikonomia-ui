@@ -7,9 +7,10 @@ import { SkeletonModule } from 'primeng/skeleton';
 import { MonthPicker } from '@shared/ui/month-picker/month-picker';
 import { StatisticsApiService } from '@statistics/data-access/statistics-api.service';
 import { BudgetVsActualChart } from '@statistics/ui/budget-vs-actual-chart/budget-vs-actual-chart';
+import { ExpensesByCategoryChart } from '@statistics/ui/expenses-by-category-chart/expenses-by-category-chart';
 
 @Component({
-  imports: [BudgetVsActualChart, ButtonModule, MessageModule, MonthPicker, SkeletonModule],
+  imports: [BudgetVsActualChart, ExpensesByCategoryChart, ButtonModule, MessageModule, MonthPicker, SkeletonModule],
   selector: 'app-statistics',
   templateUrl: './statistics.html',
 })
@@ -22,6 +23,12 @@ export class Statistics {
   protected readonly budgets = rxResource({
     params: () => this.currentMonth(),
     stream: ({ params: month }) => this.statisticsApi.getMonthlyBudgets(month),
+    defaultValue: [],
+  });
+
+  protected readonly transactions = rxResource({
+    params: () => this.currentMonth(),
+    stream: ({ params: month }) => this.statisticsApi.getTransactions(month),
     defaultValue: [],
   });
 }

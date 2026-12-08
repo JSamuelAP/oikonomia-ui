@@ -12,7 +12,7 @@ import { injectMonthlyBalance } from '@shared/balance/inject-monthly-balance';
 import { BalanceSummary } from '@shared/balance/ui/balance-summary/balance-summary';
 import { CategoryStore } from '@shared/category/category.store';
 import { MonthPicker } from '@shared/ui/month-picker/month-picker';
-import { addMonths } from '@shared/util/date';
+import { addMonths, monthIndex } from '@shared/util/date';
 import { CreateTransactionRequest } from '@transactions/data-access/models/create-transaction-request';
 import { UpdateTransactionRequest } from '@transactions/data-access/models/update-transaction-request';
 import { TransactionApiService } from '@transactions/data-access/transaction-api.service';
@@ -58,6 +58,8 @@ export class Transactions {
   protected readonly balance = injectMonthlyBalance(this.currentMonth, (month) =>
     this.transactionApi.getBalance(month),
   );
+
+  protected readonly monthClosed = computed(() => monthIndex(this.currentMonth()) < monthIndex(new Date()));
 
   protected readonly previousMonth = computed(() => addMonths(this.currentMonth(), -1));
   protected readonly previousBalance = injectMonthlyBalance(this.previousMonth, (month) =>

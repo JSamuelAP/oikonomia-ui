@@ -126,14 +126,21 @@
           <div class="bg-surface-100 flex h-16 w-16 items-center justify-center rounded-full">
             <svg data-p-icon="receipt" class="text-surface-300" [size]="32" />
           </div>
-          <div>
-            <p class="m-0 text-lg font-semibold">Aún no hay presupuestos</p>
-            <p class="text-muted-color mt-1">Registra tu primer presupuesto del mes para verlo aquí.</p>
-          </div>
-          <button type="button" pButton (click)="handleCreateClick()" size="large">
-            <svg data-p-icon="plus" />
-            Nuevo presupuesto
-          </button>
+          @if (monthClosed()) {
+            <div>
+              <p class="m-0 text-lg font-semibold">No hubo presupuestos</p>
+              <p class="text-muted-color mt-1">No se registraron presupuestos para este mes.</p>
+            </div>
+          } @else {
+            <div>
+              <p class="m-0 text-lg font-semibold">Aún no hay presupuestos</p>
+              <p class="text-muted-color mt-1">Registra tu primer presupuesto del mes para verlo aquí.</p>
+            </div>
+            <button type="button" pButton (click)="handleCreateClick()" size="large">
+              <svg data-p-icon="plus" />
+              Nuevo presupuesto
+            </button>
+          }
         </div>
       </td>
     </tr>

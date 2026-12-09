@@ -1,5 +1,14 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
-import { form, FormField, FormRoot, maxLength, minLength, required, ValidationError } from '@angular/forms/signals';
+import {
+  disabled,
+  form,
+  FormField,
+  FormRoot,
+  maxLength,
+  minLength,
+  required,
+  ValidationError,
+} from '@angular/forms/signals';
 import { Spinner } from '@primeicons/angular/spinner';
 import { ButtonModule } from 'primeng/button';
 import { FloatLabelModule } from 'primeng/floatlabel';
@@ -9,7 +18,6 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 import { FLOW_TYPE_DISPLAY, FlowType } from '@shared/models/flow-type';
 import { FieldErrors } from '@shared/ui/field-errors/field-errors';
 import { notBlank } from '@shared/util/validators';
-import { CreateCategoryRequest } from '@categories/data-access/models/create-category-request';
 import { CategoryFormValue } from '@categories/models/category-form-value';
 
 @Component({
@@ -30,7 +38,7 @@ import { CategoryFormValue } from '@categories/models/category-form-value';
 export class CategoryForm {
   readonly initialValue = input<CategoryFormValue>();
   readonly onSubmit =
-    input.required<(data: CreateCategoryRequest) => Promise<ValidationError | ValidationError[] | void>>();
+    input.required<(data: CategoryFormValue) => Promise<ValidationError | ValidationError[] | void>>();
   readonly canceled = output<void>();
 
   protected readonly categoryModel = linkedSignal<CategoryFormValue>(
@@ -61,14 +69,14 @@ export class CategoryForm {
       maxLength(path.name, this.NAME_MAX_LENGTH);
 
       required(path.flowType, { when: ({ state }) => state.touched(), message: 'Tipo de flujo requerido.' });
+      // La API no permite cambiar el tipo: reclasificaría el historial del balance
+      disabled(path.flowType, { when: () => !!this.initialValue() });
     },
     {
       submission: {
         action: async (field) => {
-          const error = await this.onSubmit()(field().value());
-          if (error) return error;
-          field().reset(this.initialValue());
-          return undefined;
+          // Sin reset: la página destruye el form al cerrar el diálogo; resetear mostraría el valor viejo en la animación
+          return await this.onSubmit()(field().value());
         },
       },
     },

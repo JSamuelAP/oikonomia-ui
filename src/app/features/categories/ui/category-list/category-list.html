@@ -11,6 +11,7 @@
       @for (category of categories(); track category.id) {
         <app-category-list-item
           [category]="category"
+          [highlightToken]="highlightTokenFor(category)"
           (show)="show.emit($event)"
           (edit)="edit.emit($event)"
           (delete)="delete.emit($event)"

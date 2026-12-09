@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ValidationError } from '@angular/forms/signals';
 import { Plus } from '@primeicons/angular/plus';
@@ -20,6 +20,7 @@ import { CategoryStore } from '@shared/category/category.store';
 import { Category } from '@shared/category/models/category';
 import { CategoryFacade } from '@categories/data-access/category.facade';
 import { CategoryFormValue } from '@categories/models/category-form-value';
+import { CategoryHighlight } from '@categories/models/category-highlight';
 import { CategoryDetailView } from '@categories/ui/category-detail-view/category-detail-view';
 import { CategoryForm } from '@categories/ui/category-form/category-form';
 import { CategoryList } from '@categories/ui/category-list/category-list';
@@ -55,6 +56,13 @@ export class Categories {
   private messageService = inject(MessageService);
 
   protected readonly searchQuery = signal('');
+  protected readonly highlighted = signal<CategoryHighlight | null>(null);
+  private highlightCount = 0;
+  private highlightTimer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.highlightTimer));
+  }
 
   protected readonly viewCategoryId = signal<string | null>(null);
   protected readonly renderViewDialog = signal(false);
@@ -141,14 +149,30 @@ export class Categories {
     const error = await this.categoryFacade.create(data);
     if (error) return error;
     this.closeFormDialog();
+    this.notifySaved({ name: data.name, flowType: data.flowType }, 'creada', 'creó');
   };
 
-  protected handleUpdateCategory(id: string): (data: CategoryFormValue) => Promise<ValidationError | void> {
+  protected handleUpdateCategory(category: Category): (data: CategoryFormValue) => Promise<ValidationError | void> {
     return async (data: CategoryFormValue): Promise<ValidationError | void> => {
-      const error = await this.categoryFacade.update(id, data);
+      const error = await this.categoryFacade.update(category.id, { name: data.name });
       if (error) return error;
       this.closeFormDialog();
+      this.notifySaved({ name: data.name, flowType: category.flowType }, 'actualizada', 'actualizó');
     };
+  }
+
+  private notifySaved(saved: CategoryFormValue, summaryVerb: string, detailVerb: string): void {
+    const name = saved.name.trim();
+    this.messageService.add({
+      severity: 'success',
+      summary: `Categoría ${summaryVerb}`,
+      detail: `"${name}" se ${detailVerb} correctamente.`,
+    });
+    // Sin id al crear (la API no expone Location por CORS): nombre + tipo es único entre activas
+    this.highlighted.set({ name, flowType: saved.flowType, token: ++this.highlightCount });
+    // Cancela el anterior para que no corte el resaltado de un guardado más reciente
+    clearTimeout(this.highlightTimer);
+    this.highlightTimer = setTimeout(() => this.highlighted.set(null), 3000);
   }
 
   private async deleteCategory(category: Category): Promise<void> {

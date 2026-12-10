@@ -40,7 +40,7 @@ Un feature nuevo agrega su alias ahí y en `importOrder` de `.prettierrc`; si no
 
 ## Contrato con la API
 
-- Compatible con la API desde la v1.0.0. Si un cambio requiere otra versión, indicarlo en el PR.
+- Compatible con la API desde la v1.2.0. Si un cambio requiere otra versión, indicarlo en el PR.
 - El access token vive solo en memoria (signal en `AuthSessionService`). Nunca en `localStorage` ni `sessionStorage`.
 - Las peticiones de auth usan `withCredentials: true` (refresh token en cookie).
 

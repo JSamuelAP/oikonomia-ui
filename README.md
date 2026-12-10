@@ -305,7 +305,7 @@ Necesitas:
 
 - Node.js 26 y npm.
 - La [API de Oikonomía](https://github.com/JSamuelAP/oikonomia-api) en ejecución, a partir de la
-  [v1.0.0](https://github.com/JSamuelAP/oikonomia-api/tree/v1.0.0). Para levantarla, sigue sus
+  [v1.2.0](https://github.com/JSamuelAP/oikonomia-api/tree/v1.2.0). Para levantarla, sigue sus
   [Primeros pasos](https://github.com/JSamuelAP/oikonomia-api#primeros-pasos).
 - Una licencia de PrimeUI, para que la interfaz no muestre un mensaje de error. Puedes conseguirla gratis en
   [primestore](https://primeui.store/primeui).
@@ -375,7 +375,7 @@ export const environment = {
 ## API
 
 [Repositorio](https://github.com/JSamuelAP/oikonomia-api) de la API REST, construida con Spring Boot 4 y PostgreSQL.
-Esta app funciona con la API a partir de su versión **v1.0.0**.
+Esta app funciona con la API a partir de su versión **v1.2.0**.
 
 ## Retos técnicos y lecciones aprendidas
 

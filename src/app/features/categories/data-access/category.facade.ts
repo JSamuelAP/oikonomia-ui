@@ -8,6 +8,7 @@ import { CategoryStore } from '@shared/category/category.store';
 
 import { CategoryCommandApiService } from './category-command-api.service';
 import { CreateCategoryRequest } from './models/create-category-request';
+import { UpdateCategoryRequest } from './models/update-category-request';
 
 @Service()
 export class CategoryFacade {
@@ -30,7 +31,7 @@ export class CategoryFacade {
     }
   }
 
-  async update(id: string, data: CreateCategoryRequest): Promise<ValidationError | void> {
+  async update(id: string, data: UpdateCategoryRequest): Promise<ValidationError | void> {
     try {
       await firstValueFrom(this.commandApi.update(id, data));
       this.store.categories.reload();

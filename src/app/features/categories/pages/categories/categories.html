@@ -30,6 +30,7 @@
   <app-category-list
     [categories]="incomeCategories()"
     flowType="INCOME"
+    [highlighted]="highlighted()"
     (show)="openViewDialog($event)"
     (edit)="openEditDialog($event)"
     (delete)="openDeleteDialog($event)"
@@ -37,6 +38,7 @@
   <app-category-list
     [categories]="expenseCategories()"
     flowType="EXPENSE"
+    [highlighted]="highlighted()"
     (show)="openViewDialog($event)"
     (edit)="openEditDialog($event)"
     (delete)="openDeleteDialog($event)"
@@ -56,7 +58,7 @@
     @if (renderedFormState(); as state) {
       <app-category-form
         [initialValue]="state.mode === 'edit' ? state.category : undefined"
-        [onSubmit]="state.mode === 'edit' ? handleUpdateCategory(state.category.id) : handleCreateCategory"
+        [onSubmit]="state.mode === 'edit' ? handleUpdateCategory(state.category) : handleCreateCategory"
         (canceled)="closeFormDialog()"
       />
     }

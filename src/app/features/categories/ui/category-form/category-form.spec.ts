@@ -19,4 +19,15 @@ describe('CategoryForm', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('locks the flow type when editing', async () => {
+    const flowType = () => fixture.nativeElement.querySelector('p-togglebutton');
+    expect(flowType().getAttribute('data-p-disabled')).toBe('false');
+
+    fixture.componentRef.setInput('initialValue', { name: 'Comida', flowType: 'INCOME' });
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('#name').value).toBe('Comida');
+    expect(flowType().getAttribute('data-p-disabled')).toBe('true');
+  });
 });

@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.0](https://github.com/JSamuelAP/oikonomia-ui/compare/v1.2.0...v1.3.0) (2026-12-10)
+
+
+### Features
+
+* adaptar el mensaje de tabla vacía en meses anteriores ([#96](https://github.com/JSamuelAP/oikonomia-ui/issues/96)) ([e3b36bc](https://github.com/JSamuelAP/oikonomia-ui/commit/e3b36bc8688bc4b4fb6a9ff32d88bc209609d4ac))
+* agregar gráfico de distribución del gasto por categoría ([#94](https://github.com/JSamuelAP/oikonomia-ui/issues/94)) ([fcafb89](https://github.com/JSamuelAP/oikonomia-ui/commit/fcafb89911eb42948ccfe72919170f56ee70fe40))
+* agregar gráfico de gasto acumulado del mes vs. presupuesto ([#95](https://github.com/JSamuelAP/oikonomia-ui/issues/95)) ([76a6d2b](https://github.com/JSamuelAP/oikonomia-ui/commit/76a6d2be1b799d706533c4c9b5d6de47eb717cfe))
+* agregar gráfico de presupuesto vs. real por categoría ([#92](https://github.com/JSamuelAP/oikonomia-ui/issues/92)) ([b50adb9](https://github.com/JSamuelAP/oikonomia-ui/commit/b50adb935fa36d7766635fcbd6080cd9099bf5c5))
+* identificar categorías eliminadas en tablas y gráficos ([#98](https://github.com/JSamuelAP/oikonomia-ui/issues/98)) ([5e48c13](https://github.com/JSamuelAP/oikonomia-ui/commit/5e48c132d523902e18c46ec774fba9252b8e3c16))
+* permitir editar el nombre de una categoría ([#100](https://github.com/JSamuelAP/oikonomia-ui/issues/100)) ([c2a2d5b](https://github.com/JSamuelAP/oikonomia-ui/commit/c2a2d5bfc2dc24469edceec7d670cff383fd8ea5))
+
+
+### Bug Fixes
+
+* mostrar la categoría eliminada en el select al editar ([#99](https://github.com/JSamuelAP/oikonomia-ui/issues/99)) ([eff6e34](https://github.com/JSamuelAP/oikonomia-ui/commit/eff6e3404ece3c7f6df7ffb147c90044ee733a67))
+
 ## [1.2.0](https://github.com/JSamuelAP/oikonomia-ui/compare/v1.1.0...v1.2.0) (2026-12-07)
 
 

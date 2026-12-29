@@ -57,6 +57,9 @@ export class AuthFacade {
       await firstValueFrom(this.tokenRefresh.refreshAccessToken());
       await this.loadCurrentUser();
     } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 401) {
+        return;
+      }
       console.error('Restore session failed:', error);
     }
   }

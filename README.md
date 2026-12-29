@@ -232,19 +232,23 @@ privados de vulnerabilidades.
 
 ## Pruebas
 
-Hoy hay 63 pruebas, y siendo honesto, la mayoría son de humo: comprueban que cada componente, servicio, guard, pipe e
-interceptor se crea. Las excepciones son las de `statistics/utils`, que validan el cálculo de los datos de cada gráfico.
+Hoy hay 84 pruebas, y siendo honesto, la mayoría son de humo: comprueban que cada componente, servicio, guard, pipe e
+interceptor se crea. Además hay pruebas de comportamiento en `statistics/utils`, que validan el cálculo de los datos de
+cada gráfico; en la restauración de sesión y las rutas de auth; y en casos puntuales de componentes, formularios y
+data-access.
 
-| Tipo              | Herramientas             | Qué valida                                                                                                                                  |
-| ----------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Humo              | Vitest, jsdom, `TestBed` | Que cada artefacto se crea con sus dependencias e `input` obligatorios.                                                                     |
-| Páginas con HTTP  | `HttpTestingController`  | Que las páginas de transacciones, presupuestos y categorías se crean. Respondo las peticiones pendientes para que no salgan a una API real. |
-| Unitarias         | Vitest                   | Los datos de los gráficos: totales por categoría, presupuesto vs. real, acumulado por día y corte en el día de hoy.                         |
-| Componentes       | —                        | Pendiente: comportamiento de formularios, diálogos y estados de carga, vacío y error.                                                       |
-| Extremo a extremo | —                        | Pendiente.                                                                                                                                  |
+| Tipo              | Herramientas                                         | Qué valida                                                                                                                                  |
+| ----------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Humo              | Vitest, jsdom, `TestBed`                             | Que cada artefacto se crea con sus dependencias e `input` obligatorios.                                                                     |
+| Páginas con HTTP  | `HttpTestingController`                              | Que las páginas de transacciones, presupuestos y categorías se crean. Respondo las peticiones pendientes para que no salgan a una API real. |
+| Unitarias         | Vitest                                               | Los datos de los gráficos: totales por categoría, presupuesto vs. real, acumulado por día y corte en el día de hoy.                         |
+| Sesión y rutas    | Vitest, `RouterTestingHarness` y dobles de servicios | Restauración de sesión con `AuthFacade` (éxito, 401 sin sesión y error inesperado); `/` redirige a `/login` y `/signup` carga su página.    |
+| Componentes       | —                                                    | Casos puntuales de formularios, tablas y estados vacíos; pendiente: cobertura completa de formularios, diálogos y estados de carga y error. |
+| Extremo a extremo | —                                                    | Pendiente.                                                                                                                                  |
 
 Con cada componente o artefacto que genero conservo su archivo de pruebas, para tener la base cuando escriba pruebas
-reales. Están en el [Roadmap](#roadmap), empezando por la lógica de sesión.
+reales. La cobertura completa de componentes y páginas sigue en el [Roadmap](#roadmap); la restauración de sesión y las
+rutas de auth ya están cubiertas.
 
 ## Calidad y CI/CD
 

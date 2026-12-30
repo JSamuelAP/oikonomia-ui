@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/JSamuelAP/oikonomia-ui/compare/v1.3.0...v1.3.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **auth:** redirigir la raíz a login y silenciar el 401 sin sesión ([#109](https://github.com/JSamuelAP/oikonomia-ui/issues/109)) ([acef34f](https://github.com/JSamuelAP/oikonomia-ui/commit/acef34ff0b17bb76da2d30c58c7de31b9b9719b7))
+
 ## [1.3.0](https://github.com/JSamuelAP/oikonomia-ui/compare/v1.2.0...v1.3.0) (2026-12-10)
 
 
